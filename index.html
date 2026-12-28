@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ps" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,6 +9,7 @@
       --teal: #083d3e;
       --teal-dark: #042829;
       --teal-mid: #0e5556;
+      --gold: #c99614;
       --bg-soft: #eef6f5;
       --card-bg: #ffffff;
       --text-main: #0e2425;
@@ -16,8 +17,6 @@
       --border: #dce7e7;
       --shadow: 0 8px 24px rgba(4, 40, 41, 0.10);
       --radius: 18px;
-      --wa-green: #25d366;
-      --wa-green-dark: #1da851;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,10 +57,11 @@
     }
     .brand img {
       height: 44px;
-      width: auto;
-      border-radius: 8px;
-      object-fit: contain;
-      display: none;
+      width: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      display: block;
     }
     .brand-badge {
       background: var(--teal);
@@ -156,15 +156,23 @@
     }
     .hero h1 {
       font-size: clamp(24px, 4vw, 40px);
-      line-height: 1.32;
+      line-height: 1.45;
       font-weight: 700;
       max-width: 660px;
     }
     .hero h1 mark {
       background: #fff;
       color: var(--teal-dark);
-      padding: 0 8px;
-      border-radius: 6px;
+      padding: 2px 10px;
+      border-radius: 8px;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 16px;
+      color: #e5f0f0;
+      max-width: 600px;
     }
     .hero-card {
       background: rgba(255, 255, 255, 0.10);
@@ -186,7 +194,7 @@
       border: 3px solid rgba(255, 255, 255, 0.65);
       overflow: hidden;
     }
-    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
     .cta-row {
       max-width: 820px;
@@ -210,14 +218,28 @@
     .btn:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .btn-primary { background: var(--teal); color: #fff; }
     .btn-outline { background: var(--teal-dark); color: #fff; }
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 15px;
+    }
 
     .container { max-width: 980px; margin: 0 auto; padding: 36px 18px; }
     .section-title {
       text-align: center;
       font-size: clamp(26px, 4vw, 36px);
       color: var(--teal);
-      margin-bottom: 24px;
+      margin-bottom: 14px;
       font-weight: 800;
+    }
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 680px;
+      margin: 0 auto 24px;
     }
 
     .features-list { display: grid; gap: 16px; }
@@ -243,6 +265,78 @@
     }
     .feature-card h3 { color: var(--teal); font-size: 21px; margin-bottom: 4px; }
     .feature-card p { color: var(--text-muted); font-size: 15px; }
+
+    .pricing-section {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 50px 18px;
+    }
+    .pricing-wrap { max-width: 780px; margin: 0 auto; }
+    .currency-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .currency-btn {
+      border: 1px solid var(--gold);
+      background: #fff;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 7px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .currency-btn.active { background: var(--gold); color: #fff; }
+    .pricing-table {
+      background: #f9fbfb;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .pricing-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .pricing-row:last-child { border-bottom: none; }
+    .pricing-row:hover { background: var(--bg-soft); }
+    .pricing-plan { font-weight: 700; color: var(--teal-dark); font-size: 16px; }
+    .pricing-meta { display: flex; align-items: center; gap: 12px; }
+    .pricing-amount { font-weight: 800; color: var(--teal); font-size: 18px; direction: ltr; }
+    .pricing-arab-note { font-size: 12px; color: var(--text-muted); direction: ltr; }
+
+    .pricing-footer-box { max-width: 720px; margin: 24px auto 0; text-align: center; }
+    .trial-note { margin: 10px 0 18px; font-size: 14px; color: var(--text-muted); }
+    .info-card, .policy-card {
+      text-align: start;
+      padding: 14px 16px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .info-card {
+      background-color: #fef9e7;
+      border-inline-start: 4px solid var(--gold);
+      color: var(--text-main);
+    }
+    .policy-card {
+      background-color: #f3f4f6;
+      border-inline-start: 4px solid #6b7280;
+      color: #374151;
+    }
+    .pricing-disclaimer { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
 
     .cycle-section {
       background: linear-gradient(180deg, #f5f9f9 0%, #dff0ee 100%);
@@ -347,7 +441,13 @@
       padding: 8px;
       color: var(--text-muted);
     }
-    .course-art { font-size: 54px; text-align: center; padding: 10px; color: var(--teal-dark); }
+    .course-art {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px 10px;
+      color: var(--teal-dark);
+    }
     .course-label {
       background: var(--teal-dark);
       color: #fff;
@@ -414,32 +514,6 @@
       font-weight: 700;
     }
 
-    .whatsapp-float {
-      position: fixed;
-      bottom: 22px;
-      left: 22px;
-      z-index: 90;
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      background: var(--wa-green);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      transition: transform 0.18s ease, background 0.18s ease;
-    }
-    .whatsapp-float:hover {
-      transform: translateY(-3px) scale(1.04);
-      background: var(--wa-green-dark);
-    }
-    .whatsapp-float svg {
-      width: 34px;
-      height: 34px;
-      fill: currentColor;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -455,6 +529,8 @@
       color: var(--text-main);
       width: 100%;
       max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 18px;
       padding: 24px;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
@@ -485,11 +561,16 @@
       font-family: inherit;
       font-size: 14px;
     }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(201, 150, 20, 0.18);
+    }
 
     @media (max-width: 900px) {
       .courses-grid { grid-template-columns: repeat(2, 1fr); }
       .hero-inner { grid-template-columns: 1fr; text-align: center; }
-      .hero h1 { margin: 0 auto; }
+      .hero h1, .hero-sub { margin-inline: auto; }
     }
     @media (max-width: 680px) {
       .nav-links { display: none; }
@@ -504,25 +585,26 @@
   <header>
     <div class="nav-wrap">
       <a href="#" class="brand">
-        <img id="siteLogo" src="" alt="Muhammadi Online Quran Academy Logo" />
+        <img id="siteLogo" src="images/logo.png" alt="Muhammadi Online Quran Academy Logo" onerror="this.style.display='none'" />
         <div class="brand-badge">
           <span>MUHAMMADI</span>
           <span>QURAN</span>
         </div>
-        <span class="brand-ar" id="brandLocal">محمدي آنلاین قرآن اکاډمي</span>
+        <span class="brand-ar" id="brandLocal">Muhammadi Online Quran Academy</span>
       </a>
 
       <ul class="nav-links">
-        <li><a href="#why-us" data-i18n="navWhy">ولې موږ؟</a></li>
-        <li><a href="#courses" data-i18n="navCourses">کورسونه</a></li>
-        <li><a href="#faq" data-i18n="navFaq">پوښتنې</a></li>
-        <li><a href="#contact" data-i18n="navContact">اړیکه</a></li>
+        <li><a href="#why-us" data-i18n="navWhy">Why Choose Us</a></li>
+        <li><a href="#pricing" data-i18n="navPricing">Pricing</a></li>
+        <li><a href="#courses" data-i18n="navCourses">Courses</a></li>
+        <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
+        <li><a href="#contact" data-i18n="navContact">Contact</a></li>
       </ul>
 
       <div class="lang-switcher" aria-label="Language switcher">
-        <button class="lang-btn" data-lang="en" onclick="setLanguage('en')">EN</button>
+        <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">EN</button>
         <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">عربي</button>
-        <button class="lang-btn active" data-lang="ps" onclick="setLanguage('ps')">پښتو</button>
+        <button class="lang-btn" data-lang="ps" onclick="setLanguage('ps')">پښتو</button>
         <button class="lang-btn" data-lang="ur" onclick="setLanguage('ur')">اردو</button>
       </div>
 
@@ -530,69 +612,116 @@
     </div>
 
     <nav class="mobile-menu" id="mobileMenu">
-      <a href="#why-us" data-i18n="navWhy">ولې موږ؟</a>
-      <a href="#courses" data-i18n="navCourses">کورسونه</a>
-      <a href="#faq" data-i18n="navFaq">پوښتنې</a>
-      <a href="#contact" data-i18n="navContact">اړیکه</a>
+      <a href="#why-us" data-i18n="navWhy">Why Choose Us</a>
+      <a href="#pricing" data-i18n="navPricing">Pricing</a>
+      <a href="#courses" data-i18n="navCourses">Courses</a>
+      <a href="#faq" data-i18n="navFaq">FAQ</a>
+      <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
   </header>
 
   <section class="hero">
     <div class="hero-inner">
-      <h1 id="heroTitle">
-        «په <mark>محمدي آنلاین قرآن اکاډمي</mark> کې د اسلامي زده‌کړو رښتینی جوهر ومومئ»
-      </h1>
+      <div>
+        <h1 id="heroTitle"><mark>Muhammadi Online Quran Academy</mark></h1>
+        <p class="hero-sub" id="heroSub">Online Quran, Tajweed &amp; Islamic Studies</p>
+      </div>
       <div class="hero-card">
         <div class="hero-avatar">
-          <img id="tutorPhoto" src="" alt="Tutor" />
+          <img
+            id="tutorPhoto"
+            src="images/logo.png"
+            alt="Muhammadi Online Quran Academy"
+            onload="document.getElementById('tutorFallback').style.display='none'"
+            onerror="this.style.display='none';document.getElementById('tutorFallback').style.display='grid'"
+          />
           <span id="tutorFallback" aria-hidden="true">📖</span>
         </div>
-        <p style="font-weight:700;" data-i18n="academyBadge">محمدي آنلاین قرآن اکاډمي</p>
-        <p style="font-size:13px;opacity:0.9;" data-i18n="langsLine">پښتو • عربي • انګلیسي • اردو</p>
+        <p style="font-weight:700;" data-i18n="academyBadge">Muhammadi Online Quran Academy</p>
+        <p style="font-size:13px;opacity:0.9;" data-i18n="langsLine">Pashto • Arabic • English • Urdu</p>
       </div>
     </div>
   </section>
 
   <div class="cta-row">
-    <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="btnRegister">ثبت نام</button>
-    <button class="btn btn-outline" onclick="openModal('libraryModal')" data-i18n="btnLibrary">د زده‌کوونکو کتابتون</button>
+    <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="btnRegister">Register</button>
+    <button class="btn btn-outline" onclick="openModal('libraryModal')" data-i18n="btnLibrary">Student Library</button>
   </div>
 
   <section class="container" id="why-us">
-    <h2 class="section-title" data-i18n="whyTitle">ولې موږ غوره کړئ؟</h2>
+    <h2 class="section-title" data-i18n="whyTitle">Why Choose Us?</h2>
     <div class="features-list" id="featuresList"></div>
+  </section>
+
+  <section class="pricing-section" id="pricing">
+    <div class="pricing-wrap">
+      <h2 class="section-title" data-i18n="pricingTitle">Monthly Tuition</h2>
+      <p class="section-subtitle" data-i18n="pricingNote">
+        Each lesson is 30 minutes. +20% additional fee for an Arab tutor.
+      </p>
+
+      <div class="currency-bar" aria-label="Currency switcher">
+        <button class="currency-btn active" data-curr="USD" onclick="setCurrency('USD')">$</button>
+        <button class="currency-btn" data-curr="EUR" onclick="setCurrency('EUR')">€</button>
+        <button class="currency-btn" data-curr="GBP" onclick="setCurrency('GBP')">£</button>
+        <button class="currency-btn" data-curr="AUD" onclick="setCurrency('AUD')">A$</button>
+      </div>
+
+      <div class="pricing-table" id="pricingTable"></div>
+
+      <div class="pricing-footer-box">
+        <button type="button" class="btn-gold" onclick="openTrialModal()" data-i18n="trialBtn">
+          Get 2 Free Trial Classes
+        </button>
+        <p class="trial-note" data-i18n="trialNote">
+          Evaluate the tutor's teaching style and patience first; start a monthly plan only if satisfied (no card or upfront payment required).
+        </p>
+
+        <div class="info-card" data-i18n="familyDiscount">
+          <strong>Family Discount:</strong> When two or more students from the same household enroll, a <strong>10%–15% discount</strong> applies to the second and each additional child's monthly fee.
+        </div>
+
+        <div class="policy-card" data-i18n="policyNote">
+          Makeup classes are available if a tutor is absent, and you can pause or cancel your plan during travel or exams.
+        </div>
+
+        <p class="pricing-disclaimer" data-i18n="currencyDisclaimer">
+          Non-USD currencies are shown as approximate converted estimates.
+        </p>
+      </div>
+    </div>
   </section>
 
   <section class="cycle-section">
     <div class="cycle-ring">
       <div class="cycle-center">
-        <div class="step-pill" data-i18n="step1Short">۱. د ثبت نام فورم ډک کړئ</div>
-        <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="registerNow">همدا اوس ثبت شئ</button>
-        <div class="step-pill" data-i18n="step2Short">۲. ۳ ورځې وړیا ازمایښتي ټولګی</div>
-        <div class="step-pill" data-i18n="step3Short">۳. داخله تایید کړئ</div>
+        <div class="step-pill" data-i18n="step1Short">1. Complete the registration form</div>
+        <button class="btn btn-primary" onclick="openModal('registerModal')" data-i18n="registerNow">Register Now</button>
+        <div class="step-pill" data-i18n="step2Short">2. 3-day free trial class</div>
+        <div class="step-pill" data-i18n="step3Short">3. Confirm your admission</div>
       </div>
     </div>
 
     <div class="cycle-steps-grid">
-      <div class="step-box" data-i18n="step1Box"><strong>لومړی پړاو:</strong> د ثبت نام فورم ډک کړئ</div>
-      <div class="step-box" data-i18n="step2Box"><strong>دوهم پړاو:</strong> ۳ ورځې وړیا ازمایښتي ټولګی واخلئ</div>
-      <div class="step-box" data-i18n="step3Box"><strong>دریم پړاو:</strong> خپله داخله تایید کړئ</div>
+      <div class="step-box" data-i18n="step1Box"><strong>Step 1:</strong> Complete the registration form</div>
+      <div class="step-box" data-i18n="step2Box"><strong>Step 2:</strong> Take a 3-day free trial class</div>
+      <div class="step-box" data-i18n="step3Box"><strong>Step 3:</strong> Confirm your admission</div>
     </div>
 
     <blockquote class="hadith">
-      <strong data-i18n="hadithLabel">رسول الله ﷺ فرمایلي دي:</strong>
-      <span data-i18n="hadithText">«تاسو هر یو شپون (مسؤول) یئ او هر یو به د خپل رعیت په اړه پوښتل کېږئ...»</span>
+      <strong data-i18n="hadithLabel">The Prophet ﷺ said:</strong>
+      <span data-i18n="hadithText">“Each of you is a shepherd and is responsible for his flock...”</span>
     </blockquote>
   </section>
 
   <section class="courses-section" id="courses">
-    <h2 class="section-title" data-i18n="coursesTitle">زموږ کورسونه</h2>
+    <h2 class="section-title" data-i18n="coursesTitle">Our Courses</h2>
     <div class="courses-grid" id="coursesGrid"></div>
-    <p class="and-more" data-i18n="andMore">او نور ډېر...</p>
+    <p class="and-more" data-i18n="andMore">And More...</p>
   </section>
 
   <section class="container" id="faq">
-    <h2 class="section-title" data-i18n="faqTitle">په وار وار پوښتل شوې پوښتنې</h2>
+    <h2 class="section-title" data-i18n="faqTitle">Frequently Asked Questions</h2>
     <div class="faq-list" id="faqList"></div>
   </section>
 
@@ -603,67 +732,79 @@
           <span>MUHAMMADI</span>
           <span>QURAN</span>
         </div>
-        <span class="brand-ar" style="color:#fff;" id="footerBrandLocal">محمدي آنلاین قرآن اکاډمي</span>
+        <span class="brand-ar" style="color:#fff;" id="footerBrandLocal">Muhammadi Online Quran Academy</span>
       </div>
       <p class="footer-about" data-i18n="footerAbout">
-        محمدي آنلاین قرآن اکاډمي یوه آنلاین اسلامي اکاډمي ده چې په کې د قرآن کریم، احادیثو او نورو بنسټیزو کورسونو زده‌کړه د نړۍ په بېلابېلو ژبو ورکول کېږي.
+        Muhammadi Online Quran Academy is an online Islamic academy offering Quran, Hadith, and foundational Islamic courses in multiple languages worldwide.
       </p>
-      <p style="font-size:17px;margin-bottom:24px;" data-i18n="footerCta">نن له موږ سره دا نیک سفر پیل کړئ.</p>
+      <p style="font-size:17px;margin-bottom:24px;" data-i18n="footerCta">Start this blessed journey with us today.</p>
 
-      <h3 style="font-size:28px;margin-bottom:14px;" data-i18n="getInTouch">اړیکه ونیسئ</h3>
+      <h3 style="font-size:28px;margin-bottom:14px;" data-i18n="getInTouch">Get in Touch</h3>
       <div class="contact-list">
         <a href="mailto:Muhammadishoaib737@gmail.com">✉️ Muhammadishoaib737@gmail.com</a>
-        <a href="https://wa.me/923476783722" target="_blank" rel="noopener">📲 WhatsApp: +92 3476783722</a>
-        <a href="https://wa.me/93765200873" target="_blank" rel="noopener">📲 WhatsApp: +93 76 520 0873</a>
+        <a href="https://wa.me/93731314152" target="_blank" rel="noopener">📞 +93 73 131 4152</a>
+        <a href="https://wa.me/966502667989" target="_blank" rel="noopener">📞 +966 50 266 7989</a>
       </div>
 
       <button class="btn btn-primary" style="border:1px solid rgba(255,255,255,0.35);" onclick="openModal('messageModal')" data-i18n="sendMessageBtn">
-        موږ ته پیغام ولېږئ
+        Send Us a Message
       </button>
     </div>
-    <div class="copyright-bar" data-i18n="copyright">کاپي رایټ © 2026 محمدي آنلاین قرآن اکاډمي. ټول حقوق خوندي دي.</div>
+    <div class="copyright-bar" data-i18n="copyright">Copyright © 2026 Muhammadi Online Quran Academy. All Rights Reserved.</div>
   </footer>
-
-  <a
-    class="whatsapp-float"
-    href="https://wa.me/923476783722?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20contact%20Muhammadi%20Online%20Quran%20Academy."
-    target="_blank"
-    rel="noopener"
-    aria-label="WhatsApp"
-    title="WhatsApp"
-  >
-    <svg viewBox="0 0 32 32" aria-hidden="true">
-      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3 29l6.68-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.95-.53-5.66-1.54l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.74 10.74 0 0 1 5.2 16c0-5.96 4.85-10.8 10.8-10.8 5.96 0 10.8 4.85 10.8 10.8 0 5.96-4.85 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.1 1.31 3.32c.16.22 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z" />
-    </svg>
-  </a>
 
   <div class="modal-backdrop" id="registerModal">
     <div class="modal">
       <div class="modal-head">
-        <h3 data-i18n="regModalTitle">د زده‌کوونکي ثبت نام</h3>
+        <h3 id="regModalHeading" data-i18n="regModalTitle">Free trial class</h3>
         <button class="close-btn" onclick="closeModal('registerModal')">✕</button>
       </div>
       <form onsubmit="sendRegistrationToWhatsApp(event)">
-        <div class="form-group"><label data-i18n="lblName">بشپړ نوم</label><input type="text" id="regName" required /></div>
-        <div class="form-group"><label data-i18n="lblPhone">واټس‌اپ / تلیفون شمېره</label><input type="tel" id="regPhone" required /></div>
-        <div class="form-group"><label data-i18n="lblCourse">کورس</label><select id="regCourse"></select></div>
         <div class="form-group">
-          <label data-i18n="lblLang">خوښه ژبه</label>
+          <label data-i18n="lblStudentName">Student name</label>
+          <input type="text" id="regName" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblAge">Age</label>
+          <input type="number" id="regAge" min="3" max="100" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblCountry">Country</label>
+          <input type="text" id="regCountry" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblCourse">Course</label>
+          <select id="regCourse"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblGuardian">Parent or guardian name</label>
+          <input type="text" id="regGuardian" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblPhone">WhatsApp</label>
+          <input type="tel" id="regPhone" required />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblPlan">Selected Plan</label>
+          <input type="text" id="regPlan" value="Free trial class" />
+        </div>
+        <div class="form-group">
+          <label data-i18n="lblLang">Preferred Language</label>
           <select id="regLang">
+            <option>English / انګلیسي</option>
             <option>پښتو / Pashto</option>
             <option>عربي / Arabic</option>
-            <option>English / انګلیسي</option>
             <option>اردو / Urdu</option>
           </select>
         </div>
         <div class="form-group">
-          <label data-i18n="lblTarget">واټس‌اپ شمېره</label>
+          <label data-i18n="lblTarget">Send to WhatsApp</label>
           <select id="regTarget">
-            <option value="923476783722">+92 3476783722</option>
-            <option value="93765200873">+93 76 520 0873</option>
+            <option value="93731314152">+93 73 131 4152</option>
+            <option value="966502667989">+966 50 266 7989</option>
           </select>
         </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit" data-i18n="submitWa">په واټس‌اپ کې ولېږئ</button>
+        <button class="btn btn-primary" style="width:100%;" type="submit" data-i18n="submitWa">Send via WhatsApp</button>
       </form>
     </div>
   </div>
@@ -671,31 +812,40 @@
   <div class="modal-backdrop" id="libraryModal">
     <div class="modal">
       <div class="modal-head">
-        <h3 data-i18n="btnLibrary">د زده‌کوونکو کتابتون</h3>
+        <h3 data-i18n="btnLibrary">Student Library</h3>
         <button class="close-btn" onclick="closeModal('libraryModal')">✕</button>
       </div>
       <p style="font-size:14px;color:var(--text-muted);margin-bottom:14px;" data-i18n="libDesc">
-        ثبت شوي درسونه، د نوراني قاعدې PDF کتابونه او د تجوید تمریني پاڼې.
+        Access recorded daily classes, Noorani Qaida PDFs, and Tajweed practice sheets.
       </p>
-      <ul style="list-style:none;display:grid;gap:10px;font-size:14px;">
-        <li data-i18n="lib1">📘 نوراني قاعده — له ۱ تر ۱۷ درس پورې (PDF)</li>
-        <li data-i18n="lib2">🎧 د ورځنیو ثبت شویو درسونو آرشیف</li>
-        <li data-i18n="lib3">🕌 د لمانځه او ورځنیو دعاګانو لارښود</li>
-      </ul>
+      <div class="library-grid" style="display:grid;gap:12px;">
+        <div class="lib-item" style="display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:10px;">
+          <img src="images/noorani-qaida.jpg" alt="Noorani Qaida" style="width:64px;height:84px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'" />
+          <span data-i18n="lib1" style="font-size:14px;font-weight:700;">Noorani Qaida — Lessons 1 to 17 (PDF)</span>
+        </div>
+        <div class="lib-item" style="display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:10px;">
+          <img src="images/recordings.jpg" alt="Recorded Classes" style="width:64px;height:84px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'" />
+          <span data-i18n="lib2" style="font-size:14px;font-weight:700;">Daily Recorded Class Archive</span>
+        </div>
+        <div class="lib-item" style="display:flex;align-items:center;gap:12px;border:1px solid var(--border);border-radius:12px;padding:10px;">
+          <img src="images/salah-guide.jpg" alt="Salah Guide" style="width:64px;height:84px;object-fit:cover;border-radius:8px;" onerror="this.style.display='none'" />
+          <span data-i18n="lib3" style="font-size:14px;font-weight:700;">Salah &amp; Daily Duas Guide</span>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="messageModal">
     <div class="modal">
       <div class="modal-head">
-        <h3 data-i18n="sendMessageBtn">موږ ته پیغام ولېږئ</h3>
+        <h3 data-i18n="sendMessageBtn">Send Us a Message</h3>
         <button class="close-btn" onclick="closeModal('messageModal')">✕</button>
       </div>
       <form onsubmit="sendMessageToWhatsApp(event)">
-        <div class="form-group"><label data-i18n="lblName">بشپړ نوم</label><input type="text" id="msgName" required /></div>
-        <div class="form-group"><label data-i18n="lblContact">ایمیل یا واټس‌اپ</label><input type="text" id="msgContact" required /></div>
-        <div class="form-group"><label data-i18n="lblMessage">پیغام</label><textarea id="msgBody" rows="4" required></textarea></div>
-        <button class="btn btn-primary" style="width:100%;" type="submit" data-i18n="submitWa">په واټس‌اپ کې ولېږئ</button>
+        <div class="form-group"><label data-i18n="lblName">Full Name</label><input type="text" id="msgName" required /></div>
+        <div class="form-group"><label data-i18n="lblContact">Email or WhatsApp</label><input type="text" id="msgContact" required /></div>
+        <div class="form-group"><label data-i18n="lblMessage">Message</label><textarea id="msgBody" rows="4" required></textarea></div>
+        <button class="btn btn-primary" style="width:100%;" type="submit" data-i18n="submitWa">Send via WhatsApp</button>
       </form>
     </div>
   </div>
@@ -705,20 +855,62 @@
     const ACADEMY_EMAIL = "Muhammadishoaib737@gmail.com";
     const ACADEMY_TOP_TAG = "MUHAMMADI ONLINE QURAN ACADEMY";
 
+    const CURRENCY_CONFIG = {
+      USD: { symbol: "$", rate: 1 },
+      EUR: { symbol: "€", rate: 0.92 },
+      GBP: { symbol: "£", rate: 0.79 },
+      AUD: { symbol: "A$", rate: 1.53 }
+    };
+
+    const PRICING_PLANS = [
+      { id: "2d", usd: 20, labels: { ps: "۲ ورځې", ar: "يومان في الأسبوع", en: "2 Days / Week", ur: "ہفتے میں ۲ دن" } },
+      { id: "3d", usd: 35, labels: { ps: "۳ ورځې", ar: "٣ أيام في الأسبوع", en: "3 Days / Week", ur: "ہفتے میں ۳ دن" } },
+      { id: "4d", usd: 50, labels: { ps: "۴ ورځې", ar: "٤ أيام في الأسبوع", en: "4 Days / Week", ur: "ہفتے میں ۴ دن" } },
+      { id: "5d", usd: 65, labels: { ps: "۵ ورځې", ar: "٥ أيام في الأسبوع", en: "5 Days / Week", ur: "ہفتے میں ۵ دن" } },
+      { id: "sat", usd: 20, labels: { ps: "یوازې شنبه", ar: "السبت فقط", en: "Saturday Only", ur: "صرف ہفتہ" } },
+      { id: "sun", usd: 20, labels: { ps: "یوازې یکشنبه", ar: "الأحد فقط", en: "Sunday Only", ur: "صرف اتوار" } },
+      { id: "wknd", usd: 40, labels: { ps: "شنبه او یکشنبه", ar: "السبت والأحد", en: "Saturday & Sunday", ur: "ہفتہ اور اتوار" } }
+    ];
+
+    const COURSE_SVGS = [
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M42 12a22 22 0 1 0 10 38A18 18 0 0 1 42 12Z"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 18c-7-5-16-6-24-4v30c8-2 17-1 24 4m0-30c7-5 16-6 24-4v30c-8-2-17-1-24 4"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="16" y="10" width="32" height="44" rx="4"/><path d="M23 10v44M29 22h12M29 30h10"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="12" y="12" width="26" height="34" rx="3"/><path d="M28 24l12 12M42 22h12v28H30"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 54V34c0-9 8-14 18-22 10 8 18 13 18 22v20H14Z"/><path d="M27 54V41a5 5 0 0 1 10 0v13"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M8 26l24-11 24 11-24 11-24-11Z"/><path d="M18 31v13c0 5 6 9 14 9s14-4 14-9V31"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 18h36v32H14z"/><path d="M22 18V12h20v6M22 28h20M22 36h14"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M32 10l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2 6-13Z"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 16h40v26H28l-10 9v-9H12V16Z"/><circle cx="32" cy="29" r="5"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M24 18c-5 8-8 16-8 26 0 6 4 10 10 10h6V28l-8-10Zm16 0c5 8 8 16 8 26 0 6-4 10-10 10h-6V28l8-10Z"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 54h44M16 54V30h32v24M22 30c0-8 4-14 10-18 6 4 10 10 10 18M32 8v4"/></svg>`,
+      `<svg viewBox="0 0 64 64" width="54" height="54" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="10" y="14" width="44" height="36" rx="6"/><path d="M20 40l6-16 6 16m-4-5h4M38 24v16m0-8h8"/></svg>`
+    ];
+
     const translations = {
       en: {
         dir: "ltr",
         brandLocal: ACADEMY_NAME,
         navWhy: "Why Choose Us",
+        navPricing: "Pricing",
         navCourses: "Courses",
         navFaq: "FAQ",
         navContact: "Contact",
-        heroHtml: `“Discover the Essence of Islamic Education at <mark>${ACADEMY_NAME}</mark>”`,
+        heroHtml: `<mark>${ACADEMY_NAME}</mark>`,
+        heroSub: "Online Quran, Tajweed & Islamic Studies",
         academyBadge: ACADEMY_NAME,
         langsLine: "Pashto • Arabic • English • Urdu",
         btnRegister: "Register",
         btnLibrary: "Student Library",
         whyTitle: "Why Choose Us?",
+        pricingTitle: "Monthly Tuition",
+        pricingNote: "Each lesson is 30 minutes. +20% additional fee for an Arab tutor.",
+        arabSuffix: "Arab tutor",
+        trialBtn: "Get 2 Free Trial Classes",
+        trialNote: "Evaluate the tutor's teaching style and patience first; start a monthly plan only if satisfied (no card or upfront payment required).",
+        familyDiscount: "<strong>Family Discount:</strong> When two or more students from the same household enroll, a <strong>10%–15% discount</strong> applies to the second and each additional child's monthly fee.",
+        policyNote: "Makeup classes are available if a tutor is absent, and you can pause or cancel your plan during travel or exams.",
+        currencyDisclaimer: "Non-USD currencies are shown as approximate converted estimates.",
         step1Short: "1. Complete the registration form",
         registerNow: "Register Now",
         step2Short: "2. 3-day free trial class",
@@ -736,19 +928,24 @@
         getInTouch: "Get in Touch",
         sendMessageBtn: "Send Us a Message",
         copyright: `Copyright © 2026 ${ACADEMY_NAME}. All Rights Reserved.`,
-        regModalTitle: "Student Registration",
+        regModalTitle: "Free trial class",
         lblName: "Full Name",
-        lblPhone: "WhatsApp / Phone",
+        lblStudentName: "Student name",
+        lblAge: "Age",
+        lblCountry: "Country",
         lblCourse: "Course",
+        lblGuardian: "Parent or guardian name",
+        lblPhone: "WhatsApp",
+        lblPlan: "Selected Plan",
         lblLang: "Preferred Language",
         lblTarget: "Send to WhatsApp",
         lblContact: "Email or WhatsApp",
         lblMessage: "Message",
         submitWa: "Send via WhatsApp",
         libDesc: "Access recorded daily classes, Noorani Qaida PDFs, and Tajweed practice sheets.",
-        lib1: "📘 Noorani Qaida — Lessons 1 to 17 (PDF)",
-        lib2: "🎧 Daily Recorded Class Archive",
-        lib3: "🕌 Salah & Daily Duas Guide",
+        lib1: "Noorani Qaida — Lessons 1 to 17 (PDF)",
+        lib2: "Daily Recorded Class Archive",
+        lib3: "Salah & Daily Duas Guide",
         features: [
           ["👩‍🏫", "Qualified Tutors", "Experienced teachers trained to instruct both children and adults."],
           ["🌐", "Multiple Languages", "Classes available in Pashto, Arabic, English, and Urdu."],
@@ -760,14 +957,14 @@
           ["🏆", "Student Recognition", "Assessments and rewards to motivate consistent progress."]
         ],
         courses: [
-          ["NOORANI QAIDA", "🌙"], ["QURAN NAZIRA", "📖"], ["QURAN HIFZ", "📕"], ["QURAN TRANSLATION", "📗"],
+          ["Noorani Qaida", "🌙"], ["QURAN NAZIRA", "📖"], ["QURAN HIFZ", "📕"], ["QURAN TRANSLATION", "📗"],
           ["PRAYER", "🕌"], ["TARBIYYAH", "🎓"], ["HADITH", "🏛️"], ["SEERAH", "✨"],
           ["AQEEDAH", "💬"], ["DUAS", "🤲"], ["ISLAMIC HISTORY", "🕋"], ["TAJWEED", "🔠"]
         ],
         faqs: [
           ["Can I change my online tutor?", "Yes, if you are not satisfied with your teacher, we can assign a replacement."],
           ["Can I attend classes on my phone?", "Yes, a reliable internet connection and a phone, tablet, or computer are enough."],
-          ["Is there a family discount?", "Yes, when four family members enroll together, one receives free tuition."],
+          ["Is there a family discount?", "Yes, 10%–15% off for siblings, and check with us for larger family plans."],
           ["How can I contact the academy?", "Reach out via WhatsApp or email in the footer below."],
           ["Which languages are supported?", "Pashto, Arabic, English, and Urdu."],
           ["Which countries can enroll?", "Students from any country can join online."],
@@ -779,15 +976,25 @@
         dir: "rtl",
         brandLocal: "أكاديمية محمدي للقرآن أونلاين",
         navWhy: "لماذا تختارنا؟",
+        navPricing: "الرسوم",
         navCourses: "الدورات",
         navFaq: "الأسئلة الشائعة",
         navContact: "تواصل معنا",
-        heroHtml: '«اكتشف جوهر التعليم الإسلامي في <mark>أكاديمية محمدي للقرآن أونلاين</mark>»',
+        heroHtml: "<mark>أكاديمية محمدي للقرآن أونلاين</mark>",
+        heroSub: "تعليم القرآن والتجويد والعلوم الشرعية عن بُعد",
         academyBadge: "أكاديمية محمدي للقرآن أونلاين",
         langsLine: "البشتو • العربية • الإنجليزية • الأردية",
         btnRegister: "التسجيل",
         btnLibrary: "مكتبة الطالب",
         whyTitle: "لماذا تختارنا؟",
+        pricingTitle: "الرسوم الشهرية",
+        pricingNote: "مدة كل حصة ٣٠ دقيقة. يُضاف ٢٠٪ للمعلم العربي.",
+        arabSuffix: "معلم عربي",
+        trialBtn: "احصل على حصتين تجريبيتين مجاناً",
+        trialNote: "جرّب أسلوب المعلم وصبره أولاً؛ وابدأ الاشتراك الشهري عند الرضا (بدون بطاقة أو دفع مسبق).",
+        familyDiscount: "<strong>خصم العائلة:</strong> عند تسجيل طفلين أو أكثر من نفس المنزل، يُمنح خصم <strong>١٠٪–١٥٪</strong> على الطفل الثاني ومن بعده.",
+        policyNote: "تتوفر حصص تعويضية في حال غياب المعلم، ويمكن إيقاف الاشتراك مؤقتاً أو إلغاؤه أثناء السفر أو الامتحانات.",
+        currencyDisclaimer: "العملات الأخرى تقريبية بناءً على أسعار الصرف.",
         step1Short: "١. تعبئة نموذج التسجيل",
         registerNow: "سجّل الآن",
         step2Short: "٢. ٣ أيام تجريبية مجانية",
@@ -805,19 +1012,24 @@
         getInTouch: "تواصل معنا",
         sendMessageBtn: "أرسل لنا رسالة",
         copyright: "حقوق النشر © 2026 أكاديمية محمدي للقرآن أونلاين. جميع الحقوق محفوظة.",
-        regModalTitle: "تسجيل طالب جديد",
+        regModalTitle: "حصة تجريبية مجانية",
         lblName: "الاسم الكامل",
-        lblPhone: "واتساب / الهاتف",
+        lblStudentName: "اسم الطالب",
+        lblAge: "العمر",
+        lblCountry: "الدولة",
         lblCourse: "الدورة",
+        lblGuardian: "اسم الوالد أو ولي الأمر",
+        lblPhone: "واتساب",
+        lblPlan: "الباقة المختارة",
         lblLang: "اللغة المفضلة",
         lblTarget: "رقم الواتساب للإرسال",
         lblContact: "البريد الإلكتروني أو الواتساب",
         lblMessage: "الرسالة",
         submitWa: "إرسال عبر واتساب",
         libDesc: "الوصول إلى الحصص المسجلة وملفات القاعدة النورانية وأوراق التجويد.",
-        lib1: "📘 القاعدة النورانية — الدروس ١ إلى ١٧ (PDF)",
-        lib2: "🎧 أرشيف الحصص اليومية المسجلة",
-        lib3: "🕌 دليل الصلاة والأدعية اليومية",
+        lib1: "القاعدة النورانية — الدروس ١ إلى ١٧ (PDF)",
+        lib2: "أرشيف الحصص اليومية المسجلة",
+        lib3: "دليل الصلاة والأدعية اليومية",
         features: [
           ["👩‍🏫", "معلمون مؤهلون", "مدرسون ذوو خبرة في تعليم الأطفال والكبار."],
           ["🌐", "لغات متعددة", "دروس متاحة بالبشتو والعربية والإنجليزية والأردية."],
@@ -836,7 +1048,7 @@
         faqs: [
           ["هل يمكن تغيير المعلم؟", "نعم، في حال عدم الرضا يمكن توفير معلم بديل."],
           ["هل يمكن الدراسة عبر الهاتف؟", "نعم، يكفي اتصال جيد بالإنترنت وهاتف أو جهاز لوحي أو حاسوب."],
-          ["هل يوجد خصم للعائلات؟", "نعم، عند تسجيل ٤ أفراد من عائلة واحدة يكون الرابع مجاناً."],
+          ["هل يوجد خصم للعائلات؟", "نعم، خصم ١٠٪–١٥٪ للأشقاء."],
           ["كيف أتواصل مع الأكاديمية؟", "عبر واتساب أو البريد الإلكتروني الموضح في الأسفل."],
           ["ما اللغات المتاحة؟", "البشتو والعربية والإنجليزية والأردية."],
           ["في أي دول تتوفر الدورات؟", "متاحة للطلاب من مختلف دول العالم."],
@@ -848,15 +1060,25 @@
         dir: "rtl",
         brandLocal: "محمدي آنلاین قرآن اکاډمي",
         navWhy: "ولې موږ؟",
+        navPricing: "فیس",
         navCourses: "کورسونه",
         navFaq: "پوښتنې",
         navContact: "اړیکه",
-        heroHtml: '«په <mark>محمدي آنلاین قرآن اکاډمي</mark> کې د اسلامي زده‌کړو رښتینی جوهر ومومئ»',
+        heroHtml: "<mark>محمدي آنلاین قرآن اکاډمي</mark>",
+        heroSub: "آنلاین قرآن، تجوید او اسلامي زده‌کړې",
         academyBadge: "محمدي آنلاین قرآن اکاډمي",
         langsLine: "پښتو • عربي • انګلیسي • اردو",
         btnRegister: "ثبت نام",
         btnLibrary: "د زده‌کوونکو کتابتون",
         whyTitle: "ولې موږ غوره کړئ؟",
+        pricingTitle: "میاشتنی فیس",
+        pricingNote: "هر درس ۳۰ دقیقې دی. د عرب استاد لپاره ۲۰٪ اضافه فیس دی.",
+        arabSuffix: "عرب استاد",
+        trialBtn: "۲ وړیا ټرایل کلاسونه واخلئ",
+        trialNote: "لومړی د استاد طریقه او صبر وګورئ؛ د خوښېدو په صورت کې میاشتنی پلان پیل کړئ (کارت یا مخکینۍ تادیې ته اړتیا نشته).",
+        familyDiscount: "<strong>د کورنۍ تخفیف:</strong> که له یوه کوره دوه یا ډېر زده‌کوونکي ثبت شي، د دوهم او هر راتلونکي ماشوم په میاشتني فیس کې <strong>۱۰٪–۱۵٪ تخفیف</strong> ورکول کېږي.",
+        policyNote: "د استاد د غیابت په صورت کې جبراني کلاس شته، او د سفر یا ازموینې پر مهال پلان په لنډمهاله ډول درول (Pause) یا لغوه کولای شئ.",
+        currencyDisclaimer: "د نورو اسعارو نرخونه د نږدې تبادلې پر بنسټ ښودل کېږي.",
         step1Short: "۱. د ثبت نام فورم ډک کړئ",
         registerNow: "همدا اوس ثبت شئ",
         step2Short: "۲. ۳ ورځې وړیا ازمایښتي ټولګی",
@@ -874,19 +1096,24 @@
         getInTouch: "اړیکه ونیسئ",
         sendMessageBtn: "موږ ته پیغام ولېږئ",
         copyright: "کاپي رایټ © 2026 محمدي آنلاین قرآن اکاډمي. ټول حقوق خوندي دي.",
-        regModalTitle: "د زده‌کوونکي ثبت نام",
+        regModalTitle: "وړیا ازمایښتي ټولګی",
         lblName: "بشپړ نوم",
-        lblPhone: "واټس‌اپ / تلیفون شمېره",
+        lblStudentName: "د زده‌کوونکي نوم",
+        lblAge: "عمر",
+        lblCountry: "هېواد",
         lblCourse: "کورس",
+        lblGuardian: "د پلار یا ولي نوم",
+        lblPhone: "واټس‌اپ",
+        lblPlan: "غوره شوی پلان",
         lblLang: "خوښه ژبه",
         lblTarget: "واټس‌اپ شمېره",
         lblContact: "ایمیل یا واټس‌اپ",
         lblMessage: "پیغام",
         submitWa: "په واټس‌اپ کې ولېږئ",
         libDesc: "ثبت شوي درسونه، د نوراني قاعدې PDF کتابونه او د تجوید تمریني پاڼې.",
-        lib1: "📘 نوراني قاعده — له ۱ تر ۱۷ درس پورې (PDF)",
-        lib2: "🎧 د ورځنیو ثبت شویو درسونو آرشیف",
-        lib3: "🕌 د لمانځه او ورځنیو دعاګانو لارښود",
+        lib1: "نوراني قاعده — له ۱ تر ۱۷ درس پورې (PDF)",
+        lib2: "د ورځنیو ثبت شویو درسونو آرشیف",
+        lib3: "د لمانځه او ورځنیو دعاګانو لارښود",
         features: [
           ["👩‍🏫", "معتبر استادان", "د ماشومانو او لویانو د روزنې تجربه لرونکي استادان."],
           ["🌐", "څو ژبې", "درسونه په پښتو، عربي، انګلیسي او اردو ژبو شته دي."],
@@ -905,7 +1132,7 @@
         faqs: [
           ["ایا کولای شم خپل آنلاین استاد بدل کړم؟", "هو، که د استاد له تدریس راضي نه وئ نو بل استاد به درته وټاکل شي."],
           ["ایا د موبایل له لارې درسونه اخیستلای شم؟", "هو، ښه انټرنیټ او موبایل، ټابلیټ یا کمپیوټر کافي دي."],
-          ["ایا د کورنۍ لپاره تخفیف شته؟", "هو، د یوې کورنۍ د ۴ کسانو په داخله کې یو وړیا وي."],
+          ["ایا د کورنۍ لپاره تخفیف شته؟", "هو، د دوهم او نورو ماشومانو لپاره ۱۰٪–۱۵٪ تخفیف شته."],
           ["څنګه اړیکه ونیسم؟", "د پاڼې په ښکته برخه کې د واټس‌اپ یا ایمیل له لارې."],
           ["کومې ژبې ملاتړ کېږي؟", "پښتو، عربي، انګلیسي او اردو."],
           ["د کومو هېوادونو زده‌کوونکي شاملېدای شي؟", "د نړۍ له هر هېواد څخه آنلاین داخله ممکنه ده."],
@@ -917,15 +1144,25 @@
         dir: "rtl",
         brandLocal: "محمدی آن لائن قرآن اکیڈمی",
         navWhy: "ہمیں کیوں چنیں؟",
+        navPricing: "فیس",
         navCourses: "کورسز",
         navFaq: "سوالات",
         navContact: "رابطہ",
-        heroHtml: '«<mark>محمدی آن لائن قرآن اکیڈمی</mark> میں اسلامی تعلیم کا اصل جوہر پائیں»',
+        heroHtml: "<mark>محمدی آن لائن قرآن اکیڈمی</mark>",
+        heroSub: "آن لائن قرآن، تجوید اور اسلامی علوم",
         academyBadge: "محمدی آن لائن قرآن اکیڈمی",
         langsLine: "پشتو • عربی • انگریزی • اردو",
         btnRegister: "رجسٹریشن",
         btnLibrary: "سٹوڈنٹ لائبریری",
         whyTitle: "ہمیں کیوں چنیں؟",
+        pricingTitle: "ماہانہ فیس",
+        pricingNote: "ہر کلاس ۳۰ منٹ کی ہے۔ عرب استاد کے لیے ۲۰٪ اضافی فیس ہے۔",
+        arabSuffix: "عرب استاد",
+        trialBtn: "۲ مفت ٹرائل کلاسز لیں",
+        trialNote: "پہلے استاد کا طریقہ اور صبر دیکھیں؛ پسند آنے پر ماہانہ پلان شروع کریں (کارڈ یا پیشگی ادائیگی کی ضرورت نہیں)۔",
+        familyDiscount: "<strong>فیملی ڈسکاؤنٹ:</strong> ایک گھر سے دو یا زیادہ طلبہ داخل ہوں تو دوسرے اور ہر اگلے بچے کی ماہانہ فیس میں <strong>۱۰٪–۱۵٪ رعایت</strong> ملتی ہے۔",
+        policyNote: "استاد کی غیر حاضری میں میک اپ کلاس ملتی ہے، اور سفر یا امتحانات میں پلان روکا یا منسوخ کیا جا سکتا ہے۔",
+        currencyDisclaimer: "دیگر کرنسیوں کے نرخ تقریبی تبادلے کے مطابق دکھائے گئے ہیں۔",
         step1Short: "۱. رجسٹریشن فارم پُر کریں",
         registerNow: "ابھی رجسٹر کریں",
         step2Short: "۲. ۳ دن مفت ٹرائل کلاس",
@@ -943,19 +1180,24 @@
         getInTouch: "رابطہ کریں",
         sendMessageBtn: "ہمیں پیغام بھیجیں",
         copyright: "کاپی رائٹ © 2026 محمدی آن لائن قرآن اکیڈمی۔ جملہ حقوق محفوظ ہیں۔",
-        regModalTitle: "طالب علم رجسٹریشن",
+        regModalTitle: "مفت ٹرائل کلاس",
         lblName: "مکمل نام",
-        lblPhone: "واٹس ایپ / فون نمبر",
+        lblStudentName: "طالب علم کا نام",
+        lblAge: "عمر",
+        lblCountry: "ملک",
         lblCourse: "کورس",
+        lblGuardian: "والد یا سرپرست کا نام",
+        lblPhone: "واٹس ایپ",
+        lblPlan: "منتخب پلان",
         lblLang: "پسندیدہ زبان",
         lblTarget: "واٹس ایپ نمبر",
         lblContact: "ای میل یا واٹس ایپ",
         lblMessage: "پیغام",
         submitWa: "واٹس ایپ پر بھیجیں",
         libDesc: "ریکارڈ شدہ کلاسز، نورانی قاعدہ PDF اور تجوید مشق کی فائلیں۔",
-        lib1: "📘 نورانی قاعدہ — سبق ۱ تا ۱۷ (PDF)",
-        lib2: "🎧 روزانہ ریکارڈ شدہ کلاسز آرکائیو",
-        lib3: "🕌 نماز اور روزمرہ دعاؤں کی گائیڈ",
+        lib1: "نورانی قاعدہ — سبق ۱ تا ۱۷ (PDF)",
+        lib2: "روزانہ ریکارڈ شدہ کلاسز آرکائیو",
+        lib3: "نماز اور روزمرہ دعاؤں کی گائیڈ",
         features: [
           ["👩‍🏫", "تجربہ کار اساتذہ", "بچوں اور بڑوں کی تعلیم کے لیے ماہر اساتذہ۔"],
           ["🌐", "متعدد زبانیں", "پشتو، عربی، انگریزی اور اردو میں کلاسز۔"],
@@ -974,7 +1216,7 @@
         faqs: [
           ["کیا میں آن لائن استاد تبدیل کر سکتا ہوں؟", "جی ہاں، عدم اطمینان کی صورت میں نیا استاد فراہم کیا جاتا ہے۔"],
           ["کیا موبائل پر کلاس لی جا سکتی ہے؟", "جی ہاں، اچھا انٹرنیٹ اور موبائل، ٹیبلیٹ یا لیپ ٹاپ کافی ہے۔"],
-          ["کیا فیملی ڈسکاؤنٹ موجود ہے؟", "جی ہاں، ایک خاندان کے ۴ افراد کے داخلے پر ۱ کی فیس معاف ہوتی ہے۔"],
+          ["کیا فیملی ڈسکاؤنٹ موجود ہے؟", "جی ہاں، بہن بھائیوں کے لیے ۱۰٪–۱۵٪ رعایت ہے۔"],
           ["اکیڈمی سے کیسے رابطہ کریں؟", "صفحے کے آخر میں دیے گئے واٹس ایپ یا ای میل کے ذریعے۔"],
           ["کون سی زبانیں شامل ہیں؟", "پشتو، عربی، انگریزی اور اردو۔"],
           ["کون سے ممالک کے طلبہ شامل ہو سکتے ہیں؟", "دنیا بھر سے آن لائن داخلہ ممکن ہے۔"],
@@ -984,7 +1226,41 @@
       }
     };
 
-    let currentLang = "ps";
+    let currentLang = "en";
+    let currentCurrency = "USD";
+
+    function formatPrice(usdAmount) {
+      const cfg = CURRENCY_CONFIG[currentCurrency];
+      const converted = Math.round(usdAmount * cfg.rate);
+      return `${cfg.symbol}${converted}`;
+    }
+
+    function renderPricingTable() {
+      const t = translations[currentLang];
+      const el = document.getElementById("pricingTable");
+      el.innerHTML = PRICING_PLANS.map(plan => {
+        const label = plan.labels[currentLang] || plan.labels.en;
+        const basePrice = formatPrice(plan.usd);
+        const arabPrice = formatPrice(plan.usd * 1.2);
+        return `
+          <div class="pricing-row" onclick="selectPlan('${label} (${basePrice})')">
+            <span class="pricing-plan">${label}</span>
+            <div class="pricing-meta">
+              <span class="pricing-arab-note">${t.arabSuffix}: ${arabPrice}</span>
+              <span class="pricing-amount">${basePrice}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function setCurrency(curr) {
+      currentCurrency = curr;
+      document.querySelectorAll(".currency-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.curr === curr);
+      });
+      renderPricingTable();
+    }
 
     function setLanguage(lang) {
       currentLang = lang;
@@ -999,14 +1275,20 @@
       document.getElementById("brandLocal").textContent = t.brandLocal;
       document.getElementById("footerBrandLocal").textContent = t.brandLocal;
       document.getElementById("heroTitle").innerHTML = t.heroHtml;
+      document.getElementById("heroSub").textContent = t.heroSub;
 
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.dataset.i18n;
         if (t[key] !== undefined) {
-          if (key.startsWith("step") && key.endsWith("Box")) el.innerHTML = t[key];
+          if (
+            (key.startsWith("step") && key.endsWith("Box")) ||
+            key === "familyDiscount"
+          ) el.innerHTML = t[key];
           else el.textContent = t[key];
         }
       });
+
+      renderPricingTable();
 
       const featuresEl = document.getElementById("featuresList");
       featuresEl.innerHTML = t.features.map(([icon, title, desc]) => `
@@ -1023,7 +1305,7 @@
       coursesEl.innerHTML = t.courses.map(([name, art], idx) => `
         <article class="course-card" onclick="selectCourseIndex(${idx})">
           <div class="course-top">${ACADEMY_TOP_TAG}</div>
-          <div class="course-art" aria-hidden="true">${art}</div>
+          <div class="course-art" aria-hidden="true">${COURSE_SVGS[idx] || art}</div>
           <div class="course-label">${name}</div>
         </article>
       `).join("");
@@ -1049,26 +1331,56 @@
 
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    document.querySelectorAll(".modal-backdrop").forEach(backdrop => {
+      backdrop.addEventListener("click", e => {
+        if (e.target === backdrop) backdrop.classList.remove("open");
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.querySelectorAll(".modal-backdrop.open").forEach(m => m.classList.remove("open"));
+      }
+    });
+
     function selectCourseIndex(idx) {
       document.getElementById("regCourse").selectedIndex = idx;
+      openModal("registerModal");
+    }
+    function selectPlan(planText) {
+      document.getElementById("regPlan").value = planText;
+      openModal("registerModal");
+    }
+    function openTrialModal() {
+      document.getElementById("regPlan").value = "2 Free Trial Classes";
       openModal("registerModal");
     }
 
     function sendRegistrationToWhatsApp(e) {
       e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
+      const studentName = document.getElementById("regName").value.trim();
+      const age = document.getElementById("regAge").value.trim();
+      const country = document.getElementById("regCountry").value.trim();
       const courseSelect = document.getElementById("regCourse");
       const course = courseSelect.options[courseSelect.selectedIndex].text;
+      const guardian = document.getElementById("regGuardian").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      const plan = document.getElementById("regPlan").value.trim();
       const lang = document.getElementById("regLang").value;
       const target = document.getElementById("regTarget").value;
 
       const text =
-        `${ACADEMY_NAME} (${ACADEMY_EMAIL}) Registration (3-Day Free Trial):\n` +
-        `Name: ${name}\n` +
-        `Phone/WhatsApp: ${phone}\n` +
+        `${ACADEMY_NAME} (${ACADEMY_EMAIL}) Registration:\n` +
+        `Student name: ${studentName}\n` +
+        `Age: ${age}\n` +
+        `Country: ${country}\n` +
         `Course: ${course}\n` +
+        `Parent/Guardian: ${guardian || "-"}\n` +
+        `WhatsApp: ${phone}\n` +
+        `Plan: ${plan}\n` +
         `Language: ${lang}\n` +
+        `Currency: ${currentCurrency}\n` +
         `UI Lang: ${currentLang.toUpperCase()}`;
 
       window.open(`https://wa.me/${target}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
@@ -1087,11 +1399,11 @@
         `Contact: ${contact}\n` +
         `Message: ${body}`;
 
-      window.open(`https://wa.me/923476783722?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      window.open(`https://wa.me/93731314152?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       closeModal("messageModal");
     }
 
-    setLanguage("ps");
+    setLanguage("en");
   </script>
 </body>
 </html>
