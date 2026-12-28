@@ -16,6 +16,8 @@
       --border: #dce7e7;
       --shadow: 0 8px 24px rgba(4, 40, 41, 0.10);
       --radius: 18px;
+      --wa-green: #25d366;
+      --wa-green-dark: #1da851;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -412,6 +414,32 @@
       font-weight: 700;
     }
 
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      left: 22px;
+      z-index: 90;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--wa-green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .whatsapp-float:hover {
+      transform: translateY(-3px) scale(1.04);
+      background: var(--wa-green-dark);
+    }
+    .whatsapp-float svg {
+      width: 34px;
+      height: 34px;
+      fill: currentColor;
+    }
+
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -585,8 +613,8 @@
       <h3 style="font-size:28px;margin-bottom:14px;" data-i18n="getInTouch">اړیکه ونیسئ</h3>
       <div class="contact-list">
         <a href="mailto:Muhammadishoaib737@gmail.com">✉️ Muhammadishoaib737@gmail.com</a>
-        <a href="https://wa.me/93731314152" target="_blank" rel="noopener">📞 +93 73 131 4152</a>
-        <a href="https://wa.me/966502667989" target="_blank" rel="noopener">📞 +966 50 266 7989</a>
+        <a href="https://wa.me/923476783722" target="_blank" rel="noopener">📲 WhatsApp: +92 3476783722</a>
+        <a href="https://wa.me/93765200873" target="_blank" rel="noopener">📲 WhatsApp: +93 76 520 0873</a>
       </div>
 
       <button class="btn btn-primary" style="border:1px solid rgba(255,255,255,0.35);" onclick="openModal('messageModal')" data-i18n="sendMessageBtn">
@@ -595,6 +623,19 @@
     </div>
     <div class="copyright-bar" data-i18n="copyright">کاپي رایټ © 2026 محمدي آنلاین قرآن اکاډمي. ټول حقوق خوندي دي.</div>
   </footer>
+
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/923476783722?text=Assalamu%20Alaikum%2C%20I%20would%20like%20to%20contact%20Muhammadi%20Online%20Quran%20Academy."
+    target="_blank"
+    rel="noopener"
+    aria-label="WhatsApp"
+    title="WhatsApp"
+  >
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.53 1.73 6.5L3 29l6.68-1.75A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.8c-1.99 0-3.95-.53-5.66-1.54l-.41-.24-3.96 1.04 1.06-3.86-.27-.43A10.74 10.74 0 0 1 5.2 16c0-5.96 4.85-10.8 10.8-10.8 5.96 0 10.8 4.85 10.8 10.8 0 5.96-4.85 10.8-10.8 10.8zm5.92-8.09c-.32-.16-1.92-.95-2.22-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.22-.38.24-.7.08-.32-.16-1.36-.5-2.59-1.6-.96-.85-1.6-1.91-1.79-2.23-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.22.05-.4-.03-.56-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.56.08-.85.4-.3.32-1.12 1.1-1.12 2.68s1.15 3.1 1.31 3.32c.16.22 2.26 3.45 5.48 4.84.77.33 1.37.53 1.83.68.77.24 1.47.21 2.02.13.62-.09 1.92-.78 2.19-1.54.27-.75.27-1.4.19-1.54-.08-.13-.3-.21-.62-.37z" />
+    </svg>
+  </a>
 
   <div class="modal-backdrop" id="registerModal">
     <div class="modal">
@@ -618,8 +659,8 @@
         <div class="form-group">
           <label data-i18n="lblTarget">واټس‌اپ شمېره</label>
           <select id="regTarget">
-            <option value="93731314152">+93 73 131 4152</option>
-            <option value="966502667989">+966 50 266 7989</option>
+            <option value="923476783722">+92 3476783722</option>
+            <option value="93765200873">+93 76 520 0873</option>
           </select>
         </div>
         <button class="btn btn-primary" style="width:100%;" type="submit" data-i18n="submitWa">په واټس‌اپ کې ولېږئ</button>
@@ -1046,7 +1087,7 @@
         `Contact: ${contact}\n` +
         `Message: ${body}`;
 
-      window.open(`https://wa.me/93731314152?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      window.open(`https://wa.me/923476783722?text=${encodeURIComponent(text)}`, "_blank", "noopener");
       closeModal("messageModal");
     }
 
