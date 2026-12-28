@@ -13,14 +13,12 @@
       --green: #095b40;
       --green-mid: #0e7552;
       --gold: #e0b336;
-      --gold-deep: #b88714;
       --cream: #fcf7e8;
       --cream-card: #f7eed4;
       --ink: #12261e;
       --muted: #4b6157;
       --line: #d7c38a;
       --white: #ffffff;
-      --wa: #1fa855;
       --shadow: 0 12px 28px rgba(4, 59, 42, 0.14);
     }
 
@@ -47,7 +45,6 @@
       overflow-x: clip;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
@@ -77,7 +74,6 @@
       width: 66px;
       height: 66px;
       flex: 0 0 66px;
-      filter: drop-shadow(0 4px 8px rgba(4, 59, 42, 0.22));
     }
 
     .brand-text {
@@ -115,25 +111,15 @@
       font-size: 15px;
       padding: 6px 8px;
       border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .nav-links a:hover {
-      background: #e6f2ec;
-      color: var(--green-mid);
-    }
-
-    .lang-pills {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-    }
+    .lang-pills { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
     .lang-pill {
       border: 1.5px solid var(--green);
       background: var(--white);
       color: var(--green-dark);
-      padding: 6px 14px;
+      padding: 6px 13px;
       border-radius: 999px;
       font-weight: 800;
       font-size: 13px;
@@ -143,13 +129,11 @@
     .lang-pill.active {
       background: var(--green);
       color: var(--white);
-      border-color: var(--green);
     }
 
-    /* Hero */
     .hero {
       position: relative;
-      min-height: 410px;
+      min-height: 390px;
       padding: 28px 28px 42px;
       background:
         linear-gradient(90deg, rgba(248, 251, 249, 0.95) 0%, rgba(248, 251, 249, 0.78) 44%, rgba(16, 72, 54, 0.25) 100%),
@@ -195,12 +179,7 @@
       margin: 10px 0 14px;
     }
 
-    .hero-checks {
-      list-style: none;
-      display: grid;
-      gap: 8px;
-      margin-bottom: 18px;
-    }
+    .hero-checks { list-style: none; display: grid; gap: 8px; margin-bottom: 18px; }
 
     .hero-checks li {
       display: flex;
@@ -208,7 +187,6 @@
       gap: 10px;
       font-size: 16px;
       font-weight: 700;
-      color: var(--ink);
     }
 
     .chk {
@@ -237,11 +215,7 @@
       margin-bottom: 16px;
     }
 
-    .hero-cta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .hero-cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
 
     .btn-wa, .btn-gold {
       display: inline-flex;
@@ -252,24 +226,20 @@
       font-weight: 800;
       font-size: 16px;
       text-decoration: none;
-      border: 2px solid transparent;
       cursor: pointer;
       box-shadow: var(--shadow);
-      transition: transform 0.15s ease;
     }
-
-    .btn-wa:hover, .btn-gold:hover { transform: translateY(-2px); }
 
     .btn-wa {
       background: linear-gradient(180deg, #27c265, #178d46);
       color: #fff;
-      border-color: #d8ffe6;
+      border: 2px solid #d8ffe6;
     }
 
     .btn-gold {
       background: linear-gradient(180deg, #f3cb52, #cfa01d);
       color: var(--green-dark);
-      border-color: #fff4c2;
+      border: 2px solid #fff4c2;
     }
 
     .trust-card {
@@ -290,27 +260,14 @@
       border-bottom: 2px solid var(--gold);
     }
 
-    .trust-list {
-      list-style: none;
-      padding: 14px 16px;
-      display: grid;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 15px;
-    }
+    .trust-list { list-style: none; padding: 14px 16px; display: grid; gap: 10px; font-weight: 700; font-size: 15px; }
+    .trust-list li { display: flex; align-items: center; gap: 10px; }
 
-    .trust-list li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    /* Main 3-Column Section */
     .workspace {
       padding: 22px 22px 28px;
       background: linear-gradient(180deg, #e7efe9 0%, #f5f7f3 100%);
       display: grid;
-      grid-template-columns: 1.18fr 0.96fr 0.94fr;
+      grid-template-columns: 1.15fr 0.98fr 0.96fr;
       gap: 20px;
       align-items: start;
     }
@@ -335,12 +292,7 @@
       margin-bottom: 14px;
     }
 
-    /* Courses */
-    .courses-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-    }
+    .courses-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
 
     .course-tile {
       background: #fff;
@@ -350,40 +302,16 @@
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .course-tile:hover {
-      transform: translateY(-3px);
-      border-color: var(--green);
     }
 
     .course-thumb {
-      height: 76px;
+      height: 74px;
       display: grid;
       place-items: center;
-      position: relative;
-      overflow: hidden;
+      background: linear-gradient(145deg, #1b4d3e, #689b82);
     }
 
-    .course-thumb.t1 { background: linear-gradient(145deg, #214e3d, #89b29a); }
-    .course-thumb.t2 { background: linear-gradient(145deg, #634625, #d5b485); }
-    .course-thumb.t3 { background: linear-gradient(145deg, #123c2b, #388864); }
-    .course-thumb.t4 { background: linear-gradient(145deg, #4987b8, #d8f0ff); }
-    .course-thumb.t5 { background: linear-gradient(145deg, #4b311e, #b98a58); }
-    .course-thumb.t6 { background: linear-gradient(145deg, #6d5239, #e5d2b3); }
-    .course-thumb.t7 { background: linear-gradient(145deg, #172026, #5f7582); }
-    .course-thumb.t8 { background: linear-gradient(145deg, #2d6fa3, #f3c879); }
-    .course-thumb.t9 { background: linear-gradient(145deg, #2d7a5e, #cfe9dc); }
-    .course-thumb.t10 { background: linear-gradient(145deg, #7c583c, #f2d8bc); }
-    .course-thumb.t11 { background: linear-gradient(145deg, #1b4d3e, #d4af37); }
-    .course-thumb.t12 { background: linear-gradient(145deg, #3c2618, #c79647); }
-
-    .course-glyph {
-      font-size: 36px;
-      filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35));
-    }
+    .course-glyph { font-size: 34px; }
 
     .course-name {
       background: linear-gradient(180deg, var(--green), var(--green-dark));
@@ -397,10 +325,7 @@
       place-items: center;
     }
 
-    .and-more-wrap {
-      margin-top: 12px;
-      text-align: center;
-    }
+    .and-more-wrap { margin-top: 12px; text-align: center; }
 
     .and-more-btn {
       background: linear-gradient(180deg, var(--green-mid), var(--green-dark));
@@ -413,10 +338,9 @@
       cursor: pointer;
     }
 
-    /* Tuition */
     .tuition-note {
       text-align: center;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--muted);
       margin-bottom: 10px;
       font-weight: 600;
@@ -426,45 +350,46 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tutor-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
       margin-bottom: 12px;
     }
 
-    .curr-btn {
+    .curr-btn, .tutor-btn {
       border: 1.5px solid #c6b688;
       background: #fff;
       color: var(--green-dark);
       border-radius: 8px;
-      padding: 7px 6px;
+      padding: 8px 6px;
       font-weight: 800;
       font-size: 13px;
       cursor: pointer;
     }
 
-    .curr-btn.active {
+    .curr-btn.active, .tutor-btn.active {
       background: var(--green);
       color: #fff;
       border-color: var(--green);
     }
 
-    .rates-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
+    .rates-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
 
     .rate-box {
       background: var(--cream-card);
       border: 1px solid #d9c58e;
       border-radius: 10px;
-      padding: 9px 8px;
+      padding: 10px 8px;
       text-align: center;
       cursor: pointer;
-      transition: transform 0.12s ease;
     }
 
-    .rate-box:hover { transform: scale(1.02); }
-    .rate-box.wide { grid-column: 1 / -1; max-width: 62%; margin: 0 auto; width: 100%; }
-    .rate-box strong { display: block; font-size: 13px; color: var(--ink); }
+    .rate-box.wide { grid-column: 1 / -1; max-width: 65%; margin: 0 auto; width: 100%; }
+    .rate-box strong { display: block; font-size: 13px; }
     .rate-box span { display: block; font-size: 15px; font-weight: 800; color: var(--green-dark); }
 
     .trial-banner-btn {
@@ -478,31 +403,10 @@
       font-weight: 800;
       font-size: 16px;
       cursor: pointer;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
     }
 
-    .perks-mini {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .fx-note { text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px; }
 
-    .perk-box {
-      background: #fff;
-      border: 1px solid #d7c79a;
-      border-radius: 10px;
-      padding: 8px 9px;
-      display: flex;
-      gap: 8px;
-      align-items: flex-start;
-      font-size: 11.5px;
-    }
-
-    .perk-box b { display: block; color: var(--green-dark); font-size: 12px; }
-    .fx-note { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
-
-    /* Registration Form */
     .form-stack { display: grid; gap: 10px; }
 
     .input-row {
@@ -515,15 +419,15 @@
     }
 
     .input-ico {
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       background: #f1f5f2;
       color: var(--green-dark);
       display: grid;
       place-items: center;
       font-size: 16px;
       border-inline-end: 1px solid #dce4de;
-      flex: 0 0 42px;
+      flex: 0 0 44px;
     }
 
     .input-row input,
@@ -538,7 +442,7 @@
     }
 
     .submit-wa-btn {
-      margin-top: 6px;
+      margin-top: 4px;
       width: 100%;
       border: none;
       border-radius: 11px;
@@ -548,39 +452,8 @@
       font-weight: 800;
       font-size: 15.5px;
       cursor: pointer;
-      box-shadow: 0 8px 18px rgba(23, 141, 70, 0.28);
     }
 
-    /* Info Strip (Why / FAQ) */
-    .info-strip {
-      padding: 18px 22px 26px;
-      background: #f5f7f3;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .faq-list details {
-      background: #fff;
-      border: 1px solid #d9cfb1;
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 8px;
-    }
-
-    .faq-list summary {
-      font-weight: 700;
-      color: var(--green-dark);
-      cursor: pointer;
-    }
-
-    .faq-list p {
-      margin-top: 6px;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-
-    /* Footer */
     footer {
       background: linear-gradient(180deg, var(--green-mid), var(--green-dark));
       color: #fff;
@@ -597,27 +470,10 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     }
 
-    .footer-contacts {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-      font-size: 13px;
-    }
+    .footer-contacts { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    .footer-contacts a { color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 
-    .footer-contacts a {
-      color: #fff;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .socials {
-      display: flex;
-      gap: 8px;
-    }
-
+    .socials { display: flex; gap: 8px; }
     .socials a {
       width: 30px;
       height: 30px;
@@ -630,20 +486,7 @@
       text-decoration: none;
     }
 
-    .footer-brand-mini {
-      text-align: end;
-      font-size: 13px;
-    }
-
-    .footer-brand-mini strong { display: block; font-size: 16px; }
-    .footer-brand-mini span { color: #ffe38e; font-style: italic; }
-
-    .copyright-line {
-      text-align: center;
-      padding: 10px 16px;
-      font-size: 12.5px;
-      color: #e2efe8;
-    }
+    .copyright-line { text-align: center; padding: 10px 16px; font-size: 12.5px; color: #e2efe8; }
 
     @media (max-width: 1120px) {
       .workspace { grid-template-columns: 1fr 1fr; }
@@ -651,7 +494,7 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .workspace, .info-strip { grid-template-columns: 1fr; }
+      .hero-grid, .workspace { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
 
@@ -667,28 +510,27 @@
         <a href="#" class="brand">
           <svg class="brand-emblem" viewBox="0 0 100 100" aria-hidden="true">
             <circle cx="50" cy="50" r="46" fill="#0b6b4b" stroke="#d9aa2b" stroke-width="5" />
-            <circle cx="50" cy="50" r="39" fill="none" stroke="#fff2c6" stroke-width="1.8" stroke-dasharray="4 3" />
             <path d="M24 62 Q38 54 50 64 Q62 54 76 62 L76 74 Q62 66 50 74 Q38 66 24 74 Z" fill="#fff8e3" stroke="#d9aa2b" stroke-width="2" />
             <path d="M50 22 L56 36 L71 36 L59 45 L64 59 L50 50 L36 59 L41 45 L29 36 L44 36 Z" fill="#f3cb52" />
           </svg>
           <div class="brand-text">
-            <strong id="brandTitle">Muhammadi Online Quran Academy</strong>
-            <span id="brandTagline">Learn Quran, Live by Quran!</span>
+            <strong>Muhammadi Online Quran Academy</strong>
+            <span>Learn Quran, Live by Quran!</span>
           </div>
         </a>
 
         <ul class="nav-links">
           <li><a href="#courses" data-i18n="navCourses">Courses</a></li>
           <li><a href="#tuition" data-i18n="navPricing">Pricing</a></li>
-          <li><a href="#faq" data-i18n="navFaq">FAQ</a></li>
           <li><a href="#register" data-i18n="navContact">Contact</a></li>
         </ul>
 
-        <div class="lang-pills" aria-label="Language switcher">
+        <div class="lang-pills">
           <button class="lang-pill active" data-lang="en">EN</button>
           <button class="lang-pill" data-lang="ar">عربي</button>
           <button class="lang-pill" data-lang="ps">پښتو</button>
           <button class="lang-pill" data-lang="ur">اردو</button>
+          <button class="lang-pill" data-lang="fa">فارسی</button>
         </div>
       </div>
     </header>
@@ -702,15 +544,12 @@
         <div>
           <div class="hero-pill-title" data-i18n="heroTitle">Muhammadi Online Quran Academy</div>
           <p class="hero-subtitle" data-i18n="heroSub">Online Quran, Tajweed &amp; Islamic Studies</p>
-
           <ul class="hero-checks">
             <li><span class="chk">✓</span><span data-i18n="hc1">We try our best to raise children well with Islamic values</span></li>
             <li><span class="chk">✓</span><span data-i18n="hc2">Online Quran classes for kids and adults</span></li>
             <li><span class="chk">✓</span><span data-i18n="hc3">Learn from anywhere in the world</span></li>
           </ul>
-
           <div class="hero-tagline">💛 <span data-i18n="taglinePill">Learn Quran, Live by Quran!</span></div>
-
           <div class="hero-cta-row">
             <a class="btn-wa" href="https://wa.me/923476783722" target="_blank" rel="noopener">💬 <span data-i18n="ctaWa">Contact Us on WhatsApp</span></a>
             <a class="btn-gold" href="#register">🎓 <span data-i18n="ctaTrial">Book Free Trial</span></a>
@@ -723,7 +562,7 @@
             <li><span class="chk">✓</span><span data-i18n="t1">One-on-one live classes</span></li>
             <li><span class="chk">✓</span><span data-i18n="t2">Qualified teachers</span></li>
             <li><span class="chk">✓</span><span data-i18n="t3">Flexible time zones</span></li>
-            <li><span class="chk">✓</span><span data-i18n="t4">Support in 4 languages</span></li>
+            <li><span class="chk">✓</span><span data-i18n="t4">Support in 5 languages</span></li>
             <li><span class="chk">✓</span><span data-i18n="t5">For all ages</span></li>
           </ul>
         </aside>
@@ -735,13 +574,13 @@
         <div class="panel-banner" data-i18n="coursesBanner">Our Quran Courses</div>
         <div class="courses-grid" id="coursesGrid"></div>
         <div class="and-more-wrap">
-          <button class="and-more-btn" type="button" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})" data-i18n="andMore">And More...</button>
+          <button class="and-more-btn" type="button" onclick="document.getElementById('studentName').focus()" data-i18n="andMore">And More...</button>
         </div>
       </section>
 
       <section class="panel" id="tuition">
         <div class="panel-banner" data-i18n="tuitionBanner">Monthly Tuition</div>
-        <p class="tuition-note" data-i18n="tuitionNote">Each lesson is 30 minutes. +20% additional fee for an Arab tutor.</p>
+        <p class="tuition-note" data-i18n="tuitionNote">Each lesson is 30 minutes. Arab &amp; English tutors have the same fee.</p>
 
         <div class="currency-row">
           <button class="curr-btn active" data-curr="USD">$ USD</button>
@@ -750,22 +589,16 @@
           <button class="curr-btn" data-curr="AUD">A$ AUD</button>
         </div>
 
+        <div class="tutor-row">
+          <button class="tutor-btn active" type="button" data-tutor="arab" data-i18n="tutorArab">Arab Tutor</button>
+          <button class="tutor-btn" type="button" data-tutor="english" data-i18n="tutorEnglish">English Tutor</button>
+        </div>
+
         <div class="rates-grid" id="ratesGrid"></div>
 
         <button class="trial-banner-btn" type="button" onclick="document.getElementById('studentName').focus()" data-i18n="freeTrialBtn">
           🎁 Get 2 Free Trial Classes
         </button>
-
-        <div class="perks-mini">
-          <div class="perk-box">
-            <span>👨‍👩‍👧‍👦</span>
-            <div><b data-i18n="famTitle">Family Discount</b><span data-i18n="famDesc">10–15% off for siblings.</span></div>
-          </div>
-          <div class="perk-box">
-            <span>🛡️</span>
-            <div><b data-i18n="flexTitle">Flexible Policy</b><span data-i18n="flexDesc">Makeup classes &amp; pause option.</span></div>
-          </div>
-        </div>
         <p class="fx-note" data-i18n="fxNote">Non-USD currencies are approximate estimates.</p>
       </section>
 
@@ -789,6 +622,17 @@
             <select id="studentCourse" required></select>
           </div>
           <div class="input-row">
+            <span class="input-ico">🗣️</span>
+            <select id="teachingLang" required>
+              <option value="">Preferred Language (Learn In) *</option>
+              <option value="English">English</option>
+              <option value="Arabic">Arabic (عربي)</option>
+              <option value="Pashto">Pashto (پښتو)</option>
+              <option value="Urdu">Urdu (اردو)</option>
+              <option value="Persian">Persian (فارسی)</option>
+            </select>
+          </div>
+          <div class="input-row">
             <span class="input-ico">📞</span>
             <input id="studentWa" type="tel" required placeholder="WhatsApp Number *" />
           </div>
@@ -796,23 +640,6 @@
         </form>
       </section>
     </main>
-
-    <section class="info-strip" id="faq">
-      <div class="panel">
-        <div class="panel-banner" data-i18n="faqBanner">Frequently Asked Questions</div>
-        <div class="faq-list">
-          <details open><summary data-i18n="q1">Can children and adults both enroll?</summary><p data-i18n="a1">Yes, lessons are tailored for kids, teens, and adults with one-on-one guidance.</p></details>
-          <details><summary data-i18n="q2">How do the free trial classes work?</summary><p data-i18n="a2">Submit the form to message us on WhatsApp and schedule your trial session.</p></details>
-          <details><summary data-i18n="q3">Can I switch my tutor or pause during exams?</summary><p data-i18n="a3">Yes, our flexible policy supports tutor changes, makeup classes, and pauses.</p></details>
-        </div>
-      </div>
-      <div class="panel">
-        <div class="panel-banner" data-i18n="aboutBanner">About the Academy</div>
-        <p style="font-size:14.5px;color:var(--muted);" data-i18n="aboutText">
-          Muhammadi Online Quran Academy connects students worldwide with qualified tutors for Noorani Qaida, Nazra, Tajweed, Hifz, Tafseer, Hadith, Seerah, and daily Islamic manners.
-        </p>
-      </div>
-    </section>
 
     <footer>
       <div class="footer-top-bar">
@@ -822,16 +649,11 @@
           <a href="https://muhammadiquranacademy.vercel.app/" target="_blank" rel="noopener">🌐 <span><strong>Website:</strong><br />muhammadiquranacademy.vercel.app</span></a>
         </div>
 
-        <div class="socials" aria-label="Social links">
+        <div class="socials">
           <a href="https://youtube.com/@muhammadi_quran_academy0?si=AbEED-UQy_6XFBWU" target="_blank" rel="noopener" title="YouTube" style="background:#e02424;">▶</a>
           <a href="https://www.tiktok.com/@muhammadiquranacademy24" target="_blank" rel="noopener" title="TikTok" style="background:#111;">♪</a>
           <a href="https://www.instagram.com/muhammadiquranacademy24/" target="_blank" rel="noopener" title="Instagram" style="background:#d62976;">◎</a>
           <a href="https://www.facebook.com/share/1ELxKcwR3N" target="_blank" rel="noopener" title="Facebook" style="background:#1877f2;">f</a>
-        </div>
-
-        <div class="footer-brand-mini">
-          <strong>Muhammadi Online Quran Academy</strong>
-          <span>🤍 Learn Quran, Live by Quran!</span>
         </div>
       </div>
       <div class="copyright-line">© 2026 Muhammadi Online Quran Academy. All Rights Reserved.</div>
@@ -842,110 +664,106 @@
     const TARGET_WHATSAPP = "923476783722";
 
     const COURSE_ITEMS = [
-      { key: "c1", glyph: "📕", theme: "t1", en: "Noorani Qaida", ps: "نوراني قاعده", ar: "القاعدة النورانية", ur: "نورانی قاعدہ" },
-      { key: "c2", glyph: "📖", theme: "t2", en: "Quran Reading (Nazra)", ps: "قرآن ناظره", ar: "قراءة القرآن", ur: "قرآن ناظرہ" },
-      { key: "c3", glyph: "✨", theme: "t3", en: "Quran with Tajweed", ps: "قرآن له تجوید سره", ar: "القرآن بالتجويد", ur: "تجوید کے ساتھ قرآن" },
-      { key: "c4", glyph: "🕌", theme: "t4", en: "Hifz-ul-Quran", ps: "حفظ القرآن", ar: "حفظ القرآن", ur: "حفظ القرآن" },
-      { key: "c5", glyph: "📚", theme: "t5", en: "Tafseer & Islamic Studies", ps: "تفسیر او اسلامي زده‌کړې", ar: "التفسير والدراسات", ur: "تفسیر و اسلامیات" },
-      { key: "c6", glyph: "📿", theme: "t6", en: "Salah & Duas", ps: "لمونځ او دعاګانې", ar: "الصلاة والأدعية", ur: "نماز اور دعائیں" },
-      { key: "c7", glyph: "🕋", theme: "t7", en: "Islamic History", ps: "د اسلام تاریخ", ar: "التاريخ الإسلامي", ur: "تاریخِ اسلام" },
-      { key: "c8", glyph: "🏮", theme: "t8", en: "Seerah", ps: "سیرت النبي", ar: "السيرة النبوية", ur: "سیرت النبی" },
-      { key: "c9", glyph: "🏛️", theme: "t9", en: "Aqeeda", ps: "عقیده", ar: "العقيدة", ur: "عقیدہ" },
-      { key: "c10", glyph: "🤲", theme: "t10", en: "Duas", ps: "دعاګانې", ar: "الأدعية", ur: "دعائیں" },
-      { key: "c11", glyph: "📜", theme: "t11", en: "Hadith", ps: "احادیث", ar: "الحديث الشريف", ur: "احادیث" },
-      { key: "c12", glyph: "🕌", theme: "t12", en: "Tajweed", ps: "تجوید", ar: "التجويد", ur: "تجوید" }
+      { glyph: "📕", en: "Noorani Qaida", ps: "نوراني قاعده", ar: "القاعدة النورانية", ur: "نورانی قاعدہ", fa: "قاعده نورانیه" },
+      { glyph: "📖", en: "Quran Reading (Nazra)", ps: "قرآن ناظره", ar: "قراءة القرآن", ur: "قرآن ناظرہ", fa: "روخوانی قرآن" },
+      { glyph: "✨", en: "Quran with Tajweed", ps: "قرآن له تجوید سره", ar: "القرآن بالتجويد", ur: "تجوید کے ساتھ قرآن", fa: "قرآن با تجوید" },
+      { glyph: "🕌", en: "Hifz-ul-Quran", ps: "حفظ القرآن", ar: "حفظ القرآن", ur: "حفظ القرآن", fa: "حفظ قرآن" },
+      { glyph: "📚", en: "Tafseer & Islamic Studies", ps: "تفسیر او اسلامي زده‌کړې", ar: "التفسير والدراسات", ur: "تفسیر و اسلامیات", fa: "تفسیر و معارف اسلامی" },
+      { glyph: "📿", en: "Salah & Duas", ps: "لمونځ او دعاګانې", ar: "الصلاة والأدعية", ur: "نماز اور دعائیں", fa: "نماز و دعاها" },
+      { glyph: "🕋", en: "Islamic History", ps: "د اسلام تاریخ", ar: "التاريخ الإسلامي", ur: "تاریخِ اسلام", fa: "تاریخ اسلام" },
+      { glyph: "🏮", en: "Seerah", ps: "سیرت النبي", ar: "السيرة النبوية", ur: "سیرت النبی", fa: "سیره نبوی" },
+      { glyph: "🏛️", en: "Aqeeda", ps: "عقیده", ar: "العقيدة", ur: "عقیدہ", fa: "عقیده" },
+      { glyph: "🤲", en: "Duas", ps: "دعاګانې", ar: "الأدعية", ur: "دعائیں", fa: "دعاها" },
+      { glyph: "📜", en: "Hadith", ps: "احادیث", ar: "الحديث الشريف", ur: "احادیث", fa: "حدیث" },
+      { glyph: "🕌", en: "Tajweed", ps: "تجوید", ar: "التجويد", ur: "تجوید", fa: "تجوید" }
     ];
 
     const RATES = [
+      { labelKey: "r1", usd: 10, wide: false },
       { labelKey: "r2", usd: 20, wide: false },
-      { labelKey: "r3", usd: 35, wide: false },
-      { labelKey: "r4", usd: 50, wide: false },
-      { labelKey: "r5", usd: 65, wide: false },
-      { labelKey: "rSat", usd: 20, wide: false },
-      { labelKey: "rSun", usd: 20, wide: false },
-      { labelKey: "rWknd", usd: 40, wide: true }
+      { labelKey: "r3", usd: 30, wide: false },
+      { labelKey: "r4", usd: 40, wide: false },
+      { labelKey: "r5", usd: 50, wide: true }
     ];
 
     const FX = { USD: ["$", 1], EUR: ["€", 0.92], GBP: ["£", 0.79], AUD: ["A$", 1.52] };
 
     const I18N = {
       en: {
-        dir: "ltr", navCourses: "Courses", navPricing: "Pricing", navFaq: "FAQ", navContact: "Contact",
+        dir: "ltr", navCourses: "Courses", navPricing: "Pricing", navContact: "Contact",
         heroTitle: "Muhammadi Online Quran Academy", heroSub: "Online Quran, Tajweed & Islamic Studies",
         hc1: "We try our best to raise children well with Islamic values", hc2: "Online Quran classes for kids and adults", hc3: "Learn from anywhere in the world",
         taglinePill: "Learn Quran, Live by Quran!", ctaWa: "Contact Us on WhatsApp", ctaTrial: "Book Free Trial",
-        trustHead: "Why Parents Trust Us", t1: "One-on-one live classes", t2: "Qualified teachers", t3: "Flexible time zones", t4: "Support in 4 languages", t5: "For all ages",
+        trustHead: "Why Parents Trust Us", t1: "One-on-one live classes", t2: "Qualified teachers", t3: "Flexible time zones", t4: "Support in 5 languages", t5: "For all ages",
         coursesBanner: "Our Quran Courses", andMore: "And More...", tuitionBanner: "Monthly Tuition",
-        tuitionNote: "Each lesson is 30 minutes. +20% additional fee for an Arab tutor.",
-        freeTrialBtn: "🎁 Get 2 Free Trial Classes", famTitle: "Family Discount", famDesc: "10–15% off for siblings.",
-        flexTitle: "Flexible Policy", flexDesc: "Makeup classes & pause option.", fxNote: "Non-USD currencies are approximate estimates.",
+        tuitionNote: "Each lesson is 30 minutes. Arab & English tutors have the same fee.",
+        tutorArab: "Arab Tutor", tutorEnglish: "English Tutor",
+        freeTrialBtn: "🎁 Get 2 Free Trial Classes", fxNote: "Non-USD currencies are approximate estimates.",
         regBanner: "Start Your Free Trial", submitWa: "💬 Send Registration via WhatsApp",
-        phName: "Student Name *", phAge: "Age *", phCountry: "Country *", phCourse: "Choose Course *", phWa: "WhatsApp Number *",
-        faqBanner: "Frequently Asked Questions", q1: "Can children and adults both enroll?", a1: "Yes, lessons are tailored for kids, teens, and adults with one-on-one guidance.",
-        q2: "How do the free trial classes work?", a2: "Submit the form to message us on WhatsApp and schedule your trial session.",
-        q3: "Can I switch my tutor or pause during exams?", a3: "Yes, our flexible policy supports tutor changes, makeup classes, and pauses.",
-        aboutBanner: "About the Academy", aboutText: "Muhammadi Online Quran Academy connects students worldwide with qualified tutors for Noorani Qaida, Nazra, Tajweed, Hifz, Tafseer, Hadith, Seerah, and daily Islamic manners.",
-        perMonth: "/ Month", r2: "2 Days / Week", r3: "3 Days / Week", r4: "4 Days / Week", r5: "5 Days / Week", rSat: "Saturday Only", rSun: "Sunday Only", rWknd: "Saturday & Sunday"
+        phName: "Student Name *", phAge: "Age *", phCountry: "Country *", phCourse: "Choose Course *", phTeachLang: "Preferred Language (Learn In) *", phWa: "WhatsApp Number *",
+        perMonth: "/ Month", r1: "1 Day / Week", r2: "2 Days / Week", r3: "3 Days / Week", r4: "4 Days / Week", r5: "5 Days / Week"
       },
       ps: {
-        dir: "rtl", navCourses: "کورسونه", navPricing: "فیسونه", navFaq: "پوښتنې", navContact: "اړیکه",
+        dir: "rtl", navCourses: "کورسونه", navPricing: "فیسونه", navContact: "اړیکه",
         heroTitle: "محمدي آنلاین قرآن اکاډمي", heroSub: "آنلاین قرآن، تجوید او اسلامي زده‌کړې",
         hc1: "موږ هڅه کوو ماشومان په اسلامي ارزښتونو وروزو", hc2: "د ماشومانو او لویانو لپاره آنلاین قرآن ټولګي", hc3: "د نړۍ له هر ځای څخه زده‌کړه وکړئ",
         taglinePill: "قرآن زده کړئ، د قرآن له مخې ژوند وکړئ!", ctaWa: "په واټس‌اپ اړیکه ونیسئ", ctaTrial: "وړیا آزمایښت بوک کړئ",
-        trustHead: "والدین ولې باور کوي؟", t1: "انفرادي ژوندي ټولګي", t2: "معتبر استادان", t3: "انعطاف منونکي وختونه", t4: "په ۴ ژبو مرسته", t5: "د ټولو عمرونو لپاره",
+        trustHead: "والدین ولې باور کوي؟", t1: "انفرادي ژوندي ټولګي", t2: "معتبر استادان", t3: "انعطاف منونکي وختونه", t4: "په ۵ ژبو مرسته", t5: "د ټولو عمرونو لپاره",
         coursesBanner: "زموږ د قرآن کورسونه", andMore: "او نور ډېر...", tuitionBanner: "میاشتنی فیس",
-        tuitionNote: "هر درس ۳۰ دقیقې دی. د عربي استاد لپاره ۲۰٪ اضافي فیس دی.",
-        freeTrialBtn: "🎁 ۲ وړیا آزمایښتي درسونه ترلاسه کړئ", famTitle: "کورنی تخفیف", famDesc: "د وروڼو او خویندو لپاره ۱۰–۱۵٪.",
-        flexTitle: "انعطاف منونکې پالیسي", flexDesc: "جبراني درس او د درولو اسانتیا.", fxNote: "د ډالر پرته نور اسعار اټکلي دي.",
+        tuitionNote: "هر درس ۳۰ دقیقې دی. د عربي او انګلیسي استاد فیس یو شان دی.",
+        tutorArab: "عربي استاد", tutorEnglish: "انګلیسي استاد",
+        freeTrialBtn: "🎁 ۲ وړیا آزمایښتي درسونه ترلاسه کړئ", fxNote: "د ډالر پرته نور اسعار اټکلي دي.",
         regBanner: "وړیا آزمایښت پیل کړئ", submitWa: "💬 ثبت نام په واټس‌اپ کې ولېږئ",
-        phName: "نوم *", phAge: "عمر *", phCountry: "د هېواد نوم *", phWa: "د واټس‌اپ شمېره *",
-        phCourse: "د کورس انتخاب *",
-        faqBanner: "په وار وار پوښتل شوې پوښتنې", q1: "ایا ماشومان او لویان شاملېدای شي؟", a1: "هو، هر زده‌کوونکي ته انفرادي لارښوونه ورکول کېږي.",
-        q2: "وړیا درسونه څنګه پیلېږي؟", a2: "فورمه ډکه کړئ او په واټس‌اپ کې وخت وټاکئ.",
-        q3: "ایا استاد بدلولی یا د ازموینو پر مهال وقف کولی شم؟", a3: "هو، زموږ پالیسي دا اسانتیا لري.",
-        aboutBanner: "د اکاډمۍ په اړه", aboutText: "محمدي آنلاین قرآن اکاډمي د نړۍ زده‌کوونکو ته د نوراني قاعدې، ناظرې، تجوید، حفظ، تفسیر، حدیث او سیرت زده‌کړه ورکوي.",
-        perMonth: "/ میاشت", r2: "۲ ورځې / اونۍ", r3: "۳ ورځې / اونۍ", r4: "۴ ورځې / اونۍ", r5: "۵ ورځې / اونۍ", rSat: "یوازې شنبه", rSun: "یوازې یکشنبه", rWknd: "شنبه او یکشنبه"
+        phName: "نوم *", phAge: "عمر *", phCountry: "د هېواد نوم *", phCourse: "د کورس انتخاب *", phTeachLang: "په کومه ژبه زده‌کړه غواړئ؟ *", phWa: "د واټس‌اپ شمېره *",
+        perMonth: "/ میاشت", r1: "۱ ورځ / اونۍ", r2: "۲ ورځې / اونۍ", r3: "۳ ورځې / اونۍ", r4: "۴ ورځې / اونۍ", r5: "۵ ورځې / اونۍ"
       },
       ar: {
-        dir: "rtl", navCourses: "الدورات", navPricing: "الأسعار", navFaq: "الأسئلة", navContact: "تواصل",
+        dir: "rtl", navCourses: "الدورات", navPricing: "الأسعار", navContact: "تواصل",
         heroTitle: "أكاديمية محمدي للقرآن أونلاين", heroSub: "تعليم القرآن والتجويد والعلوم الشرعية",
         hc1: "نسعى لتربية الأبناء على القيم الإسلامية", hc2: "حصص قرآن أونلاين للأطفال والكبار", hc3: "تعلم من أي مكان في العالم",
         taglinePill: "تعلم القرآن وعِش بالقرآن!", ctaWa: "تواصل عبر واتساب", ctaTrial: "احجز تجربة مجانية",
-        trustHead: "لماذا يثق بنا الأهل؟", t1: "حصص فردية مباشرة", t2: "معلمون مؤهلون", t3: "مواعيد مرنة", t4: "دعم بـ ٤ لغات", t5: "لجميع الأعمار",
+        trustHead: "لماذا يثق بنا الأهل؟", t1: "حصص فردية مباشرة", t2: "معلمون مؤهلون", t3: "مواعيد مرنة", t4: "دعم بـ ٥ لغات", t5: "لجميع الأعمار",
         coursesBanner: "دوراتنا القرآنية", andMore: "والمزيد...", tuitionBanner: "الرسوم الشهرية",
-        tuitionNote: "مدة الحصة ٣٠ دقيقة. +٢٠٪ رسوم إضافية للمعلم العربي.",
-        freeTrialBtn: "🎁 احصل على حصتين تجريبيتين", famTitle: "خصم العائلة", famDesc: "خصم ١٠–١٥٪ للإخوة.",
-        flexTitle: "سياسة مرنة", flexDesc: "تعويض وإيقاف مؤقت.", fxNote: "العملات الأخرى تقديرية.",
+        tuitionNote: "مدة الحصة ٣٠ دقيقة. رسوم المعلم العربي والإنجليزي متساوية.",
+        tutorArab: "معلم عربي", tutorEnglish: "معلم إنجليزي",
+        freeTrialBtn: "🎁 احصل على حصتين تجريبيتين", fxNote: "العملات الأخرى تقديرية.",
         regBanner: "ابدأ تجربتك المجانية", submitWa: "💬 إرسال التسجيل عبر واتساب",
-        phName: "الاسم *", phAge: "العمر *", phCountry: "الدولة *", phCourse: "اختر الدورة *", phWa: "رقم واتساب *",
-        faqBanner: "الأسئلة الشائعة", q1: "هل يمكن للأطفال والكبار التسجيل؟", a1: "نعم، بتوجيه فردي يناسب الجميع.",
-        q2: "كيف تعمل الحصص التجريبية؟", a2: "أرسل النموذج عبر واتساب لتحديد الموعد.",
-        q3: "هل يمكن تغيير المعلم أو الإيقاف؟", a3: "نعم، تتوفر حصص تعويضية وإيقاف مرن.",
-        aboutBanner: "عن الأكاديمية", aboutText: "تقدم أكاديمية محمدي تعليم القاعدة النورانية والتلاوة والتجويد والحفظ والتفسير والحديث والسيرة.",
-        perMonth: "/ شهر", r2: "يومان / أسبوع", r3: "٣ أيام / أسبوع", r4: "٤ أيام / أسبوع", r5: "٥ أيام / أسبوع", rSat: "السبت فقط", rSun: "الأحد فقط", rWknd: "السبت والأحد"
+        phName: "الاسم *", phAge: "العمر *", phCountry: "الدولة *", phCourse: "اختر الدورة *", phTeachLang: "لغة الدراسة المطلوبة *", phWa: "رقم واتساب *",
+        perMonth: "/ شهر", r1: "يوم / أسبوع", r2: "يومان / أسبوع", r3: "٣ أيام / أسبوع", r4: "٤ أيام / أسبوع", r5: "٥ أيام / أسبوع"
       },
       ur: {
-        dir: "rtl", navCourses: "کورسز", navPricing: "فیس", navFaq: "سوالات", navContact: "رابطہ",
+        dir: "rtl", navCourses: "کورسز", navPricing: "فیس", navContact: "رابطہ",
         heroTitle: "محمدی آن لائن قرآن اکیڈمی", heroSub: "آن لائن قرآن، تجوید اور اسلامی تعلیم",
         hc1: "اسلامی اقدار کے ساتھ بچوں کی بہترین تربیت", hc2: "بچوں اور بڑوں کے لیے آن لائن قرآن کلاسز", hc3: "دنیا میں کہیں سے بھی سیکھیں",
         taglinePill: "قرآن سیکھیں، قرآن کے مطابق جئیں!", ctaWa: "واٹس ایپ پر رابطہ کریں", ctaTrial: "مفت ٹرائل بک کریں",
-        trustHead: "والدین کیوں اعتماد کرتے ہیں؟", t1: "ون ٹو ون لائیو کلاسز", t2: "ماہر اساتذہ", t3: "لچکدار اوقات", t4: "۴ زبانوں میں رہنمائی", t5: "ہر عمر کے لیے",
+        trustHead: "والدین کیوں اعتماد کرتے ہیں؟", t1: "ون ٹو ون لائیو کلاسز", t2: "ماہر اساتذہ", t3: "لچکدار اوقات", t4: "۵ زبانوں میں رہنمائی", t5: "ہر عمر کے لیے",
         coursesBanner: "ہمارے قرآن کورسز", andMore: "اور بہت کچھ...", tuitionBanner: "ماہانہ فیس",
-        tuitionNote: "ہر سبق ۳۰ منٹ کا ہے۔ عربی استاد کے لیے ۲۰٪ اضافی فیس۔",
-        freeTrialBtn: "🎁 ۲ مفت ٹرائل کلاسز حاصل کریں", famTitle: "فیملی ڈسکاؤنٹ", famDesc: "بہن بھائیوں کے لیے ۱۰–۱۵٪۔",
-        flexTitle: "لچکدار پالیسی", flexDesc: "میک اپ کلاس اور وقفہ۔", fxNote: "غیر ڈالر کرنسیاں اندازاً ہیں۔",
+        tuitionNote: "ہر سبق ۳۰ منٹ کا ہے۔ عربی اور انگریزی استاد کی فیس یکساں ہے۔",
+        tutorArab: "عربی استاد", tutorEnglish: "انگریزی استاد",
+        freeTrialBtn: "🎁 ۲ مفت ٹرائل کلاسز حاصل کریں", fxNote: "غیر ڈالر کرنسیاں اندازاً ہیں۔",
         regBanner: "مفت ٹرائل شروع کریں", submitWa: "💬 واٹس ایپ پر رجسٹریشن بھیجیں",
-        phName: "نام *", phAge: "عمر *", phCountry: "ملک *", phCourse: "کورس منتخب کریں *", phWa: "واٹس ایپ نمبر *",
-        faqBanner: "اکثر پوچھے گئے سوالات", q1: "کیا بچے اور بڑے شامل ہو سکتے ہیں؟", a1: "جی ہاں، انفرادی رہنمائی کے ساتھ۔",
-        q2: "مفت ٹرائل کیسے ملتا ہے؟", a2: "فارم پُر کر کے واٹس ایپ پر وقت طے کریں۔",
-        q3: "کیا استاد بدلنا یا وقفہ ممکن ہے؟", a3: "جی ہاں، لچکدار پالیسی موجود ہے۔",
-        aboutBanner: "اکیڈمی کے بارے میں", aboutText: "محمدی آن لائن قرآن اکیڈمی نورانی قاعدہ، ناظرہ، تجوید، حفظ، تفسیر، حدیث اور سیرت کی کلاسز دیتی ہے۔",
-        perMonth: "/ ماہ", r2: "۲ دن / ہفتہ", r3: "۳ دن / ہفتہ", r4: "۴ دن / ہفتہ", r5: "۵ دن / ہفتہ", rSat: "صرف ہفتہ", rSun: "صرف اتوار", rWknd: "ہفتہ اور اتوار"
+        phName: "نام *", phAge: "عمر *", phCountry: "ملک *", phCourse: "کورس منتخب کریں *", phTeachLang: "کس زبان میں پڑھنا چاہتے ہیں؟ *", phWa: "واٹس ایپ نمبر *",
+        perMonth: "/ ماہ", r1: "۱ دن / ہفتہ", r2: "۲ دن / ہفتہ", r3: "۳ دن / ہفتہ", r4: "۴ دن / ہفتہ", r5: "۵ دن / ہفتہ"
+      },
+      fa: {
+        dir: "rtl", navCourses: "دوره‌ها", navPricing: "شهریه", navContact: "تماس",
+        heroTitle: "آکادمی آنلاین قرآن محمدی", heroSub: "آموزش آنلاین قرآن، تجوید و علوم اسلامی",
+        hc1: "تلاش ما تربیت نیک فرزندان با ارزش‌های اسلامی است", hc2: "کلاس‌های آنلاین قرآن برای کودکان و بزرگسالان", hc3: "از هر جای دنیا بیاموزید",
+        taglinePill: "قرآن بیاموزید، با قرآن زندگی کنید!", ctaWa: "تماس در واتساپ", ctaTrial: "رزرو جلسه آزمایشی رایگان",
+        trustHead: "چرا والدین به ما اعتماد می‌کنند؟", t1: "کلاس‌های زنده یک‌به‌یک", t2: "اساتید مجرب", t3: "زمان‌بندی منعطف", t4: "پشتیبانی به ۵ زبان", t5: "برای همه سنین",
+        coursesBanner: "دوره‌های قرآن ما", andMore: "و موارد بیشتر...", tuitionBanner: "شهریه ماهانه",
+        tuitionNote: "هر جلسه ۳۰ دقیقه است. شهریه استاد عرب و انگلیسی یکسان است.",
+        tutorArab: "استاد عرب", tutorEnglish: "استاد انگلیسی",
+        freeTrialBtn: "🎁 دریافت ۲ جلسه آزمایشی رایگان", fxNote: "ارزهای غیر دلاری تقریبی هستند.",
+        regBanner: "شروع جلسه آزمایشی رایگان", submitWa: "💬 ارسال ثبت‌نام از طریق واتساپ",
+        phName: "نام *", phAge: "سن *", phCountry: "کشور *", phCourse: "انتخاب دوره *", phTeachLang: "به چه زبانی می‌خواهید درس بخوانید؟ *", phWa: "شماره واتساپ *",
+        perMonth: "/ ماه", r1: "۱ روز / هفته", r2: "۲ روز / هفته", r3: "۳ روز / هفته", r4: "۴ روز / هفته", r5: "۵ روز / هفته"
       }
     };
 
     let currentLang = "en";
     let currentCurr = "USD";
+    let currentTutor = "arab";
 
     function renderCourses() {
       const grid = document.getElementById("coursesGrid");
@@ -955,7 +773,7 @@
 
       grid.innerHTML = COURSE_ITEMS.map((c, i) => `
         <article class="course-tile" onclick="pickCourse(${i})">
-          <div class="course-thumb ${c.theme}"><span class="course-glyph">${c.glyph}</span></div>
+          <div class="course-thumb"><span class="course-glyph">${c.glyph}</span></div>
           <div class="course-name">${c[currentLang] || c.en}</div>
         </article>
       `).join("");
@@ -967,8 +785,7 @@
     }
 
     function pickCourse(idx) {
-      const sel = document.getElementById("studentCourse");
-      sel.selectedIndex = idx + 1;
+      document.getElementById("studentCourse").selectedIndex = idx + 1;
       document.getElementById("studentName").focus();
     }
 
@@ -976,7 +793,7 @@
       const [sym, mult] = FX[currentCurr];
       const d = I18N[currentLang];
       document.getElementById("ratesGrid").innerHTML = RATES.map(r => {
-        const val = currentCurr === "USD" ? r.usd : (r.usd * mult).toFixed(0);
+        const val = currentCurr === "USD" ? r.usd : Math.round(r.usd * mult);
         return `
           <div class="rate-box ${r.wide ? "wide" : ""}" onclick="document.getElementById('studentName').focus()">
             <strong>${d[r.labelKey]}</strong>
@@ -993,45 +810,47 @@
       document.documentElement.dir = d.dir;
       document.body.classList.toggle("rtl", d.dir === "rtl");
 
-      document.querySelectorAll(".lang-pill").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.lang === lang);
-      });
-
+      document.querySelectorAll(".lang-pill").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
       document.querySelectorAll("[data-i18n]").forEach(el => {
-        const k = el.dataset.i18n;
-        if (d[k]) el.textContent = d[k];
+        if (d[el.dataset.i18n]) el.textContent = d[el.dataset.i18n];
       });
 
       document.getElementById("studentName").placeholder = d.phName;
       document.getElementById("studentAge").placeholder = d.phAge;
       document.getElementById("studentCountry").placeholder = d.phCountry;
       document.getElementById("studentWa").placeholder = d.phWa;
+      document.getElementById("teachingLang").options[0].textContent = d.phTeachLang;
 
       renderCourses();
       renderRates();
     }
 
-    document.querySelectorAll(".lang-pill").forEach(btn => {
-      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
-    });
+    document.querySelectorAll(".lang-pill").forEach(btn => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
 
-    document.querySelectorAll(".curr-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        currentCurr = btn.dataset.curr;
-        document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b === btn));
-        renderRates();
-      });
-    });
+    document.querySelectorAll(".curr-btn").forEach(btn => btn.addEventListener("click", () => {
+      currentCurr = btn.dataset.curr;
+      document.querySelectorAll(".curr-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderRates();
+    }));
+
+    document.querySelectorAll(".tutor-btn").forEach(btn => btn.addEventListener("click", () => {
+      currentTutor = btn.dataset.tutor;
+      document.querySelectorAll(".tutor-btn").forEach(b => b.classList.toggle("active", b === btn));
+      renderRates();
+    }));
 
     document.getElementById("waForm").addEventListener("submit", e => {
       e.preventDefault();
+      const tutorLabel = currentTutor === "english" ? "English Tutor" : "Arab Tutor";
       const msg = [
         "Assalamu Alaikum — Muhammadi Online Quran Academy (Free Trial):",
         `Name: ${document.getElementById("studentName").value.trim()}`,
         `Age: ${document.getElementById("studentAge").value.trim()}`,
         `Country: ${document.getElementById("studentCountry").value.trim()}`,
         `Course: ${document.getElementById("studentCourse").value}`,
-        `WhatsApp: ${document.getElementById("studentWa").value.trim()}`
+        `Preferred Language: ${document.getElementById("teachingLang").value}`,
+        `WhatsApp: ${document.getElementById("studentWa").value.trim()}`,
+        `Tutor: ${tutorLabel}`
       ].join("\n");
       window.open(`https://wa.me/${TARGET_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
     });
